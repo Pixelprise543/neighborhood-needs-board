@@ -21,7 +21,7 @@ export function ThemeSwitch({ className = "" }: { className?: string }) {
         if (index === 1) { setTheme('dark'); setThemeState('dark') }
       }}
       activeColor="!bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]"
-      className={`theme-tabs ${className} !gap-0.5 !rounded-full !border-[var(--color-border-strong)] !bg-[var(--color-bg)] !p-1 !shadow-none`}
+      className={`theme-tabs ${className} !flex-nowrap shrink-0 !gap-0.5 !rounded-full !border-[var(--color-border-strong)] !bg-[var(--color-bg)] !p-1 !shadow-none`}
     />
   )
 }
