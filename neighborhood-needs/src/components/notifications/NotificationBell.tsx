@@ -44,7 +44,7 @@ export function NotificationBell({ mobile = false, active = false }: { mobile?: 
       <span className="relative flex flex-col items-center gap-1">
         <Bell key={ringKey} size={22} weight={active ? 'fill' : 'regular'} aria-hidden="true" className={bellClass} />
         <span>Inbox</span>
-        {count > 0 && <span key={count} className="pop-in absolute -right-1 -top-1 min-w-5 rounded-full bg-red-500 px-1.5 py-0.5 text-[10px] font-semibold leading-none text-white">{count > 99 ? '99+' : count}</span>}
+        {count > 0 && <span key={count} className="pop-in absolute -right-1 -top-1 min-w-5 rounded-full bg-[var(--color-danger)] px-1.5 py-0.5 text-[12px] font-semibold leading-none text-white">{count > 99 ? '99+' : count}</span>}
         <span className="sr-only">{label}</span>
       </span>
     )

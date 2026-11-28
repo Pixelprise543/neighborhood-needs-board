@@ -1,34 +1,49 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, Clock, MapPin, User } from '@phosphor-icons/react'
-import { CATEGORY_LABELS, URGENCY_LABELS, URGENCY_STYLES, kmLabel, timeAgo } from '../../lib/format'
+import { CaretRight } from '@phosphor-icons/react'
+import { CATEGORY_LABELS, URGENCY_LABELS, URGENCY_STYLES, kmLabel } from '../../lib/format'
 import { approxAreaLabel } from '../../lib/geo'
 import type { SafeNeed } from '../../types/domain'
 
-export function NeedCard({ need, index = 0 }: { need: SafeNeed; index?: number }) {
+/** The time column drops the day, which the group heading already says. */
+function whenLabel(tw: string | null | undefined) {
+  const t = (tw || '').replace(/^\s*(today|tomorrow|this weekend)[\s,:-]*/i, '').trim()
+  return t ? t.charAt(0).toUpperCase() + t.slice(1) : 'Any time'
+}
+
+/** One timetable row: when, what and who, the kind and urgency, and the way in. */
+export function NeedRow({ need, index = 0, now = false }: { need: SafeNeed; index?: number; now?: boolean }) {
+  const urgent = need.urgency === 'high' || need.urgency === 'emergency'
+  const open = need.status === 'open' && !need.is_own && need.match_status !== 'matched'
   return (
-    <Link to={`/needs/${need.id}`} className="surface interactive-card card-in group block p-5 focus-visible:outline-none" style={{ animationDelay: `${Math.min(index, 6) * 75}ms` }}>
-      <div className="flex items-start justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
-          <span className={`chip border ${URGENCY_STYLES[need.urgency]}`}>{URGENCY_LABELS[need.urgency]}</span>
-          <span className="text-xs text-[var(--color-text-muted)]">{CATEGORY_LABELS[need.category]}</span>
-          {need.is_own && <span className="text-xs font-medium text-sky-400">Your need</span>}
-          {need.status !== 'open' && <span className="text-xs text-[var(--color-text-muted)] capitalize">{need.status}</span>}
-        </div>
-        <span className="shrink-0 text-xs text-[var(--color-text-muted)]">{timeAgo(need.created_at)}</span>
-      </div>
-
-      <h3 className="mt-3 text-lg font-semibold tracking-tight text-[var(--color-text)] group-hover:text-sky-300">{need.title}</h3>
-      {need.description && <p className="mt-1.5 line-clamp-2 text-sm leading-6 text-[var(--color-text-muted)]">{need.description}</p>}
-
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-xs text-[var(--color-text-muted)]">
-        <span className="inline-flex items-center gap-1.5"><MapPin size={14} aria-hidden="true" className="text-emerald-600" />{kmLabel(need.distance_km)} · {approxAreaLabel(need.zip, need.location_label)}</span>
-        {need.time_window && <span className="inline-flex items-center gap-1.5"><Clock size={14} aria-hidden="true" />{need.time_window}</span>}
-        <span className="inline-flex items-center gap-1.5"><User size={14} aria-hidden="true" />{need.poster.display_name}</span>
-      </div>
-
-      <div className="mt-4 flex items-center text-sm font-medium text-sky-400">
-        View details <ArrowRight size={16} aria-hidden="true" className="ml-1 transition duration-200 group-hover:translate-x-0.5" />
-      </div>
-    </Link>
+    <li className="card-in" style={{ animationDelay: `${Math.min(index, 6) * 50}ms` }}>
+      <Link
+        to={`/needs/${need.id}`}
+        className={`need-row group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-2 rounded-2xl px-3 py-4 transition-colors duration-150 hover:bg-[var(--color-surface)] md:grid-cols-[150px_minmax(0,1fr)_190px_140px] md:px-4 ${now ? 'is-now' : ''}`}
+      >
+        <span className={`tabular col-span-2 text-[15px] font-medium md:col-span-1 md:text-[17px] ${now ? 'text-[var(--color-primary)]' : 'text-[var(--color-text)]'}`}>
+          {whenLabel(need.time_window)}
+        </span>
+        <span className="col-start-1 row-start-2 min-w-0 md:col-start-auto md:row-start-auto">
+          <span className="block text-[17px] font-medium leading-snug tracking-[-0.01em] text-[var(--color-text)]">{need.title}</span>
+          <span className="mt-1 block text-[15px] text-[var(--color-text-muted)]">
+            {need.is_own ? 'You' : need.poster.display_name} · {approxAreaLabel(need.zip, need.location_label)} · <span className="tabular">{kmLabel(need.distance_km)}</span>
+          </span>
+        </span>
+        <span className="col-span-2 row-start-3 flex flex-wrap gap-1.5 md:col-span-1 md:row-start-auto">
+          <span className="chip chip-accent">{CATEGORY_LABELS[need.category]}</span>
+          {(urgent || need.urgency === 'medium') && <span className={`chip ${URGENCY_STYLES[need.urgency]}`}>{URGENCY_LABELS[need.urgency]}</span>}
+          {need.match_status === 'matched' && <span className="chip">Matched</span>}
+        </span>
+        <span className="col-start-2 row-start-2 justify-self-end md:col-start-auto md:row-start-auto">
+          {need.is_own ? (
+            <span className="inline-flex items-center gap-1 text-[15px] font-medium text-[var(--color-text-muted)]">Your post<CaretRight size={16} aria-hidden="true" /></span>
+          ) : open ? (
+            <span className={`btn pointer-events-none ${urgent ? 'btn-primary' : 'btn-secondary'}`}>Offer help</span>
+          ) : (
+            <span className="inline-flex items-center gap-1 text-[15px] font-medium text-[var(--color-text-muted)]">View<CaretRight size={16} aria-hidden="true" /></span>
+          )}
+        </span>
+      </Link>
+    </li>
   )
 }
