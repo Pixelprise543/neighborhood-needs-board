@@ -5,7 +5,7 @@ import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../components/common/ToastProvider'
 import { NeedRow } from '../components/needs/NeedCard'
-import { NeedFilter } from '../components/needs/NeedFilter'
+import { NeedFilter, type NeedSort } from '../components/needs/NeedFilter'
 import { EmptyState } from '../components/common/EmptyState'
 import { listQueuedNeeds, type QueuedNeedDraft } from '../lib/offlineQueue'
 import { DEMO_NEEDS } from '../lib/demoData'
@@ -49,6 +49,8 @@ export function HomePage() {
   const [radius, setRadius] = useState(2)
   const [category, setCategory] = useState<NeedCategory | ''>('')
   const [urgency, setUrgency] = useState<NeedUrgency | ''>('')
+  const [sort, setSort] = useState<NeedSort>('when')
+  const [query, setQuery] = useState('')
   const [items, setItems] = useState<SafeNeed[]>([])
   const [queued, setQueued] = useState<QueuedNeedDraft[]>([])
   const [loading, setLoading] = useState(true)
@@ -116,11 +118,24 @@ export function HomePage() {
     return <Link to="/post-need" className="btn btn-primary"><Plus size={18} weight="bold" aria-hidden="true" />Post a need</Link>
   }, [tab, radius])
 
+  const visible = useMemo(() => {
+    const q = query.trim().toLowerCase()
+    const list = q ? items.filter((n) => `${n.title} ${n.description ?? ''} ${n.location_label ?? ''} ${n.poster.display_name}`.toLowerCase().includes(q)) : [...items]
+    if (sort === 'nearest') list.sort((a, b) => a.distance_km - b.distance_km)
+    if (sort === 'urgent') list.sort((a, b) => URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency] || a.distance_km - b.distance_km)
+    if (sort === 'newest') list.sort((a, b) => +new Date(b.created_at) - +new Date(a.created_at))
+    return list
+  }, [items, query, sort])
+
   const groups = useMemo(() => {
+    if (sort !== 'when') {
+      const label = sort === 'nearest' ? 'Nearest first' : sort === 'urgent' ? 'Most urgent first' : 'Newest first'
+      return visible.length ? [{ key: 'later' as Group, label, needs: visible }] : []
+    }
     const by = new Map<Group, SafeNeed[]>()
-    for (const n of items) { const g = groupOf(n); by.set(g, [...(by.get(g) ?? []), n]) }
+    for (const n of visible) { const g = groupOf(n); by.set(g, [...(by.get(g) ?? []), n]) }
     return GROUPS.map((g) => ({ ...g, needs: (by.get(g.key) ?? []).sort((a, b) => URGENCY_RANK[a.urgency] - URGENCY_RANK[b.urgency]) })).filter((g) => g.needs.length)
-  }, [items])
+  }, [visible, sort])
 
   const counts = useMemo(() => {
     if (category) return undefined
@@ -136,13 +151,13 @@ export function HomePage() {
   ]
   const heading = tab === 'nearby' ? 'Help needed near you' : tab === 'mine' ? 'Your posts' : 'Needs you are helping with'
   const area = profile?.location_label ? `${profile.location_label}${profile.zip ? ` ${profile.zip}` : ''}` : profile?.zip ? `ZIP ${profile.zip}` : undefined
-  const countLine = tab === 'nearby' ? `${items.length} ${items.length === 1 ? 'need' : 'needs'} within ${radius} km` : tab === 'mine' ? `${items.length} posted` : `${items.length} in progress`
+  const countLine = tab === 'nearby' ? `${visible.length} ${visible.length === 1 ? 'need' : 'needs'} within ${radius} km${query.trim() ? ' matching your search' : ''}` : tab === 'mine' ? `${items.length} posted` : `${items.length} in progress`
 
   return (
     <div className={tab === 'nearby' ? 'grid gap-10 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-12' : ''}>
       {tab === 'nearby' && (
         <aside className="enter-rise stagger-2 hidden lg:sticky lg:top-[112px] lg:block lg:self-start">
-          <NeedFilter radius={radius} category={category} urgency={urgency} onRadius={setRadius} onCategory={setCategory} onUrgency={setUrgency} area={area} counts={counts} />
+          <NeedFilter radius={radius} category={category} urgency={urgency} onRadius={setRadius} onCategory={setCategory} onUrgency={setUrgency} area={area} counts={counts} sort={sort} onSort={setSort} query={query} onQuery={setQuery} />
         </aside>
       )}
 
@@ -166,7 +181,7 @@ export function HomePage() {
 
         {tab === 'nearby' && (
           <div className="mt-6 lg:hidden">
-            <NeedFilter compact radius={radius} category={category} urgency={urgency} onRadius={setRadius} onCategory={setCategory} onUrgency={setUrgency} counts={counts} />
+            <NeedFilter compact radius={radius} category={category} urgency={urgency} onRadius={setRadius} onCategory={setCategory} onUrgency={setUrgency} counts={counts} sort={sort} onSort={setSort} query={query} onQuery={setQuery} />
           </div>
         )}
 
@@ -182,6 +197,8 @@ export function HomePage() {
         <div className="mt-8">
           {loading ? (
             <div className="border-t border-[var(--color-border)]" aria-label="Loading needs">{Array.from({ length: 4 }).map((_, i) => <SkeletonRow key={i} />)}</div>
+          ) : items.length > 0 && visible.length === 0 ? (
+            <EmptyState title={`No needs match "${query.trim()}"`} body="Try another word, or clear the search to see every need nearby." action={<button type="button" onClick={() => setQuery('')} className="btn btn-secondary">Clear search</button>} />
           ) : items.length === 0 ? (
             <EmptyState
               title={tab === 'nearby' ? `No needs within ${radius} km right now` : tab === 'mine' ? 'You have not posted a need yet' : 'You are not helping with anything yet'}
@@ -194,10 +211,10 @@ export function HomePage() {
                 <section key={g.key} aria-labelledby={`grp-${g.key}`} className="grid grid-cols-[minmax(0,1fr)] border-t border-[var(--color-border)] md:grid-cols-[150px_minmax(0,1fr)]">
                   <h2 id={`grp-${g.key}`} className="pt-5 text-[15px] font-medium text-[var(--color-text)] md:pt-[22px]">{g.label}</h2>
                   <ul className="@container grid grid-cols-[minmax(0,1fr)]">
-                    {gi === 0 && g.key === 'today' && (
+                    {sort === 'when' && gi === 0 && g.key === 'today' && (
                       <li className="now-line" aria-hidden="true"><span className="tabular">Now, {nowLabel()}</span></li>
                     )}
-                    {g.needs.map((need, i) => <NeedRow key={need.id} need={need} index={groups.slice(0, gi).reduce((n, x) => n + x.needs.length, 0) + i} now={gi === 0 && g.key === 'today' && i === 0} />)}
+                    {g.needs.map((need, i) => <NeedRow key={need.id} need={need} index={groups.slice(0, gi).reduce((n, x) => n + x.needs.length, 0) + i} now={sort === 'when' && gi === 0 && g.key === 'today' && i === 0} />)}
                   </ul>
                 </section>
               ))}
