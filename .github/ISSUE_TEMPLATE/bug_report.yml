@@ -1,0 +1,38 @@
+name: Bug report
+description: Something in the app doesn't work as expected.
+labels: [bug]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: What did you see, and what did you expect to see?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Sign in with demo mode
+        2. Open a need
+        3. Choose "Claim this need"
+    validations:
+      required: true
+  - type: dropdown
+    id: mode
+    attributes:
+      label: Account type
+      options:
+        - Demo mode
+        - Signed in with email link
+        - Signed in with Google
+  - type: input
+    id: device
+    attributes:
+      label: Device and browser
+      placeholder: e.g. Pixel 8, Chrome 131
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots or console errors
