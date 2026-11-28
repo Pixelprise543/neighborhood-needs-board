@@ -1,0 +1,285 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+}
+
+:root, [data-theme="dark"] {
+  --color-primary: #38bdf8;
+  --color-primary-dark: #0ea5e9;
+  --color-primary-soft: rgba(56, 189, 248, 0.14);
+  --color-accent: #fb923c;
+  --color-bg: #07131d;
+  --color-surface: rgba(12, 28, 44, 0.72);
+  --color-surface-muted: rgba(16, 34, 50, 0.56);
+  --color-text: #edf6fb;
+  --color-text-muted: #93aabc;
+  --color-border: rgba(100, 140, 170, 0.22);
+  --color-danger: #f87171;
+  --radius-card: 1rem;
+  --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.2), 0 8px 24px rgba(0, 0, 0, 0.18);
+  --color-overlay: rgba(7,19,29,0.72);
+  --color-overlay-strong: rgba(7,19,29,0.9);
+  --color-input-bg: rgba(255,255,255,0.05);
+  --color-input-bg-focus: rgba(255,255,255,0.08);
+  --color-btn-secondary-bg: rgba(255,255,255,0.05);
+  --color-btn-secondary-hover: rgba(255,255,255,0.1);
+  --color-ghost-hover: rgba(255,255,255,0.08);
+  --topo-line: rgba(56, 189, 248, 0.16);
+  --topo-overlay-a: rgba(7,19,29,0.24);
+  --topo-overlay-b: rgba(7,19,29,0.68);
+  --topo-overlay-c: rgba(7,19,29,0.9);
+  --background: #07131d;
+  --foreground: #edf6fb;
+  --muted: rgba(56, 189, 248, 0.14);
+  --muted-foreground: #93aabc;
+  --primary: #38bdf8;
+  --primary-foreground: #082f49;
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --color-primary: #0284c7;
+  --color-primary-dark: #0369a1;
+  --color-primary-soft: rgba(2, 132, 199, 0.1);
+  --color-accent: #ea580c;
+  --color-bg: #f4f9fc;
+  --color-surface: rgba(255, 255, 255, 0.82);
+  --color-surface-muted: rgba(236, 244, 249, 0.85);
+  --color-text: #0f2942;
+  --color-text-muted: #567086;
+  --color-border: rgba(148, 180, 202, 0.35);
+  --color-danger: #dc2626;
+  --shadow-card: 0 1px 2px rgba(15, 41, 66, 0.04), 0 8px 24px rgba(15, 41, 66, 0.06);
+  --color-overlay: rgba(244,249,252,0.72);
+  --color-overlay-strong: rgba(244,249,252,0.92);
+  --color-input-bg: rgba(255,255,255,0.8);
+  --color-input-bg-focus: rgba(255,255,255,1);
+  --color-btn-secondary-bg: rgba(255,255,255,0.7);
+  --color-btn-secondary-hover: rgba(255,255,255,0.95);
+  --color-ghost-hover: rgba(2,132,199,0.08);
+  --topo-line: rgba(2, 132, 199, 0.13);
+  --topo-overlay-a: rgba(244,249,252,0.5);
+  --topo-overlay-b: rgba(244,249,252,0.78);
+  --topo-overlay-c: rgba(244,249,252,0.94);
+  --background: #f4f9fc;
+  --foreground: #0f2942;
+  --muted: rgba(2, 132, 199, 0.1);
+  --muted-foreground: #567086;
+  --primary: #0284c7;
+  --primary-foreground: #f0f9ff;
+  color-scheme: light;
+}
+
+:root {
+  --radius-card: 1rem;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--color-bg);
+  color: var(--color-text);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+#root {
+  min-height: 100vh;
+  position: relative;
+  isolation: isolate;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: rgba(56, 189, 248, 0.25);
+  color: var(--color-text);
+}
+
+:focus-visible {
+  outline: 3px solid rgba(56, 189, 248, 0.4);
+  outline-offset: 2px;
+}
+
+.leaflet-container {
+  width: 100%;
+  height: 100%;
+  font: inherit;
+}
+
+@layer components {
+  .page-wrap { @apply mx-auto w-full max-w-6xl px-4 sm:px-6 lg:px-8; }
+  .surface { @apply rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] shadow-[var(--shadow-card)] backdrop-blur-md; }
+  .surface-muted { @apply rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-muted)] backdrop-blur-md; }
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-[transform,background-color,border-color,color,box-shadow,opacity] duration-150 cursor-pointer disabled:cursor-not-allowed disabled:opacity-50; transition-timing-function: var(--ease-out); }
+  .btn:active:not(:disabled) { transform: scale(0.96); }
+  .btn-primary { @apply bg-sky-500 text-sky-950 hover:bg-sky-400 shadow-sm hover:shadow-md; }
+  .btn-secondary { @apply border border-[var(--color-border)] bg-[var(--color-btn-secondary-bg)] text-[var(--color-text)] backdrop-blur-sm hover:bg-[var(--color-btn-secondary-hover)] hover:border-sky-400/30; }
+  .btn-ghost { @apply text-[var(--color-text-muted)] hover:bg-[var(--color-ghost-hover)] hover:text-[var(--color-text)]; }
+  .btn-danger { @apply border border-red-400/30 bg-red-500/10 text-red-500 hover:bg-red-500/15; }
+  .input { @apply w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-input-bg)] px-3.5 py-2.5 text-sm text-[var(--color-text)] placeholder:text-[var(--color-text-muted)]/70 shadow-sm backdrop-blur-sm transition-[border-color,box-shadow,background-color] duration-150 focus:border-sky-400/50 focus:bg-[var(--color-input-bg-focus)] focus:outline-none focus:ring-4 focus:ring-sky-400/10; transition-timing-function: var(--ease-out); }
+  .label { @apply block text-sm font-medium text-[var(--color-text)]; }
+  .help { @apply mt-1.5 text-xs text-[var(--color-text-muted)]; }
+  .chip { @apply inline-flex items-center rounded-full border px-2.5 py-1 text-xs font-medium; }
+  .section-title { @apply text-2xl font-semibold tracking-tight text-[var(--color-text)] sm:text-3xl; }
+  .section-sub { @apply mt-1 text-sm text-[var(--color-text-muted)] sm:text-base; }
+
+  .interactive-card { transition: transform 200ms var(--ease-out), box-shadow 200ms var(--ease-out), border-color 200ms var(--ease-out); }
+  .enter-rise { opacity: 0; transform: translateY(12px); }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2), 0 16px 32px rgba(0, 0, 0, 0.18); border-color: rgba(56, 189, 248, 0.3); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .enter-rise { animation: enter-rise 300ms var(--ease-out) both; }
+  .stagger-1 { animation-delay: 0ms; }
+  .stagger-2 { animation-delay: 80ms; }
+  .stagger-3 { animation-delay: 160ms; }
+  .stagger-4 { animation-delay: 240ms; }
+}
+
+@keyframes enter-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .toast-enter { animation: toast-in 250ms var(--ease-out) both; }
+}
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(12px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+/* ---- Neighborhood pulse map -------------------------------------------- */
+.nb-streets line { stroke: var(--color-border); stroke-width: 10; stroke-linecap: round; }
+.nb-traffic line { stroke: var(--color-primary); stroke-opacity: 0.35; stroke-width: 1.5; stroke-dasharray: 3 14; stroke-linecap: round; }
+.nb-route { fill: none; stroke: var(--color-primary); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.nb-route.is-on { opacity: 0.9; }
+.nb-home rect { fill: var(--color-surface-muted, #13283a); stroke: var(--color-border); stroke-width: 1.5; transition: fill 300ms var(--ease-out), stroke 300ms var(--ease-out); }
+.nb-home.asking rect { fill: var(--color-accent); stroke: var(--color-accent); }
+.nb-home.helper-home rect { stroke: var(--color-primary); }
+.nb-home.done rect { fill: #34d399; stroke: #34d399; }
+.nb-ping { fill: none; stroke: var(--color-accent); stroke-width: 2; opacity: 0; }
+.nb-done circle { fill: #34d399; }
+.nb-done .check { fill: none; stroke: #04261a; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.nb-walker { fill: var(--color-primary); stroke: var(--color-bg); stroke-width: 2.5; offset-rotate: 0deg; offset-distance: 100%; }
+.nb-bubble { transform: translateY(-50%); }
+.step-card { transition: border-color 300ms var(--ease-out), box-shadow 300ms var(--ease-out), transform 300ms var(--ease-out); }
+.step-card.is-active { border-color: rgba(56, 189, 248, 0.55); box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.35), 0 14px 30px -18px rgba(56, 189, 248, 0.55); }
+.step-card.is-active .card-icon { transform: rotate(-8deg) scale(1.12); }
+@media (prefers-reduced-motion: no-preference) {
+  .step-card.is-active { transform: translateY(-3px); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .nb-traffic line { animation: traffic 3.5s linear infinite; }
+  .nb-route.is-on { stroke-dasharray: 600; stroke-dashoffset: 600; animation: ink 1900ms var(--ease-in-out) forwards; }
+  .nb-ping { animation: nb-ping 1400ms cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .nb-ping-2 { animation-delay: 700ms; }
+  .nb-walker { animation: walk 1900ms var(--ease-in-out) forwards; }
+  .nb-done { animation: pop-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .nb-done .check { stroke-dasharray: 20; stroke-dashoffset: 20; animation: ink 320ms ease-out 150ms forwards; }
+  .nb-bubble { animation: bubble-in 320ms var(--ease-out) both; }
+  .nb-home.asking rect { animation: home-bob 1400ms ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+}
+@keyframes traffic { to { stroke-dashoffset: -34; } }
+@keyframes nb-ping { 0% { r: 10; opacity: 0.9; } 100% { r: 30; opacity: 0; } }
+@keyframes walk { from { offset-distance: 0%; } to { offset-distance: 100%; } }
+@keyframes bubble-in { from { opacity: 0; transform: translateY(-30%) scale(0.96); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes home-bob { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+/* ---- Animation pass ---------------------------------------------------- */
+
+.skeleton { background: var(--color-skeleton, rgba(100, 140, 170, 0.16)); border-radius: 0.5rem; }
+.card-icon { transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1); }
+.live-dot { position: relative; }
+
+@media (hover: hover) and (pointer: fine) {
+  .interactive-card:hover .card-icon { transform: rotate(-8deg) scale(1.08); }
+  .btn-primary:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 10px 24px -12px rgba(56, 189, 248, 0.6); }
+  .btn-primary:hover:active:not(:disabled) { transform: scale(0.96); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .word-rise { display: inline-block; opacity: 0; transform: translateY(0.5em); animation: word-rise 520ms var(--ease-out) forwards; }
+  .ink-underline path { stroke-dasharray: 240; stroke-dashoffset: 240; animation: ink 600ms cubic-bezier(0.65, 0, 0.35, 1) 700ms forwards; }
+  .panel-in { opacity: 0; animation: panel-in 640ms var(--ease-out) 260ms forwards; }
+  /* backwards fill: hidden during the delay, then hands transform back so hover lifts still work */
+  .card-in { animation: enter-rise 380ms var(--ease-out) backwards; }
+  .live-dot::after { content: ""; position: absolute; inset: -4px; border-radius: 9999px; border: 2px solid currentColor; animation: ping 1800ms cubic-bezier(0, 0, 0.2, 1) infinite; }
+  .sheen-once { position: relative; overflow: hidden; }
+  .sheen-once::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.35), transparent); transform: skewX(-18deg); animation: sheen 900ms ease-in-out 1300ms forwards; pointer-events: none; }
+  .skeleton { background: linear-gradient(90deg, rgba(100, 140, 170, 0.12) 0%, rgba(100, 140, 170, 0.26) 40%, rgba(100, 140, 170, 0.12) 80%); background-size: 300% 100%; animation: shimmer 1.2s linear infinite; }
+  .bell-ring { transform-origin: 50% 10%; animation: bell-ring 900ms ease-in-out 1; }
+  .pop-in { animation: pop-in 380ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .count-in { display: inline-block; animation: enter-rise 300ms var(--ease-out) both; }
+  .spin { animation: spin 700ms linear infinite; }
+  .check-draw path, .check-draw polyline { stroke-dasharray: 30; stroke-dashoffset: 30; animation: ink 350ms cubic-bezier(0.65, 0, 0.35, 1) 80ms forwards; }
+  .fade-in { animation: enter-rise 260ms var(--ease-out) both; }
+  .breathe { animation: breathe 1.6s ease-in-out infinite; }
+  .backdrop-in { animation: fade 200ms var(--ease-out) both; }
+  .modal-in { animation: toast-in 260ms var(--ease-out) both; }
+  .banner-in { animation: banner-in 280ms var(--ease-out) both; }
+}
+
+@keyframes word-rise { to { opacity: 1; transform: none; } }
+@keyframes ink { to { stroke-dashoffset: 0; } }
+@keyframes panel-in { from { opacity: 0; transform: translateX(28px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes ping { 0% { transform: scale(0.6); opacity: 0.9; } 80%, 100% { transform: scale(2.2); opacity: 0; } }
+@keyframes sheen { to { left: 130%; } }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -200% 0; } }
+@keyframes bell-ring { 0%, 100% { transform: rotate(0); } 15% { transform: rotate(14deg); } 30% { transform: rotate(-12deg); } 45% { transform: rotate(9deg); } 60% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
+@keyframes pop-in { 0% { transform: scale(0.4); } 100% { transform: scale(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+@keyframes breathe { 0%, 100% { opacity: 1; } 50% { opacity: 0.45; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes banner-in { from { opacity: 0; transform: translateY(-100%); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .enter-rise, .word-rise, .panel-in, .card-in { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .live-dot::after, .sheen-once::after { display: none; }
+  .btn-primary:hover:not(:disabled) { transform: none; }
+  .interactive-card { transition: border-color 150ms var(--ease-out), box-shadow 150ms var(--ease-out) !important; }
+  .btn:active:not(:disabled) { transform: none; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
