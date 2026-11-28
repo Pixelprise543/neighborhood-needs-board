@@ -5,6 +5,7 @@ import { useAuth, enableDemoMode } from '../hooks/useAuth'
 import { NeighborhoodPulse, type PulseStage } from '../components/ui/NeighborhoodPulse'
 import { DEMO_NEEDS } from '../lib/demoData'
 import { useTasteKit } from '../lib/tasteKit'
+import { ContainerScroll } from '../components/ui/container-scroll-animation'
 import { LogoMark } from '../components/ui/Logo'
 import { ThemeSwitch } from '../components/ui/ThemeSwitch'
 import { TopographyBackdrop } from '../components/ui/TopographyBackdrop'
@@ -35,6 +36,19 @@ html[data-theme="dark"][data-ground="sky"] { --ground-bg: #132330; --ground-surf
 html[data-theme="dark"] .ui { --fx-bg: #151718; --fx-surface: #1c1f21; --fx-ink: #f3f4f4; --fx-muted: #a3a8ab; --fx-accent: #38bdf8; }
 #root { display: contents; }
 .hero--centred .hero__lead, #privacy .mo-la__sub { color: var(--ink); }
+/* the hero: the title over the board, which lifts from tilted to flat as you scroll */
+main > section.nb-hero { position: relative; height: auto; padding: 0; }
+.container-scroll { scroll-snap-align: start; }
+.container-scroll__half { position: absolute; top: 100svh; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
+.nb-hero__c { display: grid; justify-items: center; gap: var(--s-4); max-width: 880px; margin: 0 auto; }
+.nb-hero__c h1 { font: var(--display-weight) clamp(40px, 4.6vw + 8px, 76px)/1.02 var(--font-display); letter-spacing: var(--display-tracking-xl); margin: 0; max-width: 16ch; }
+.nb-hero__c .hero__lead { max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--ink); margin: 0; }
+.nb-hero__c .btn-row { justify-content: center; margin-top: var(--s-3); }
+.nb-win--card { height: 100%; border: 0; border-radius: 0; box-shadow: none; }
+.nb-win--card .nb-win__body { min-height: 0; height: 100%; }
+/* each screen settles into place when you stop scrolling near it */
+html[data-type] { scroll-snap-type: y mandatory; }
+main > section, footer.closing { scroll-snap-align: start; }
 @media (max-width: 439px) { .nav__bar .nav__logo .nb-name { display: none; } }
 @media (min-width: 480px) and (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .nb-theme { display: flex; } }
 
@@ -164,18 +178,21 @@ function Landing() {
       </header>
 
       <main id="top">
-        <section className="hero hero--centred" data-enter aria-labelledby="hero-h">
-          <div className="wrap"><div className="hero-text">
-            <div className="hero__c">
-              <h1 id="hero-h">A help board for your neighborhood</h1>
-              <p className="hero__lead">Post a small need, like a ride or a borrowed drill, and neighbors within 2 km can offer to help. Your street address stays private until you accept.</p>
-              <div className="btn-row">
-                <DemoButton />
-                <a className="btn btn--secondary" href="#sign-in">Sign in to post</a>
+        <section className="nb-hero" data-enter aria-labelledby="hero-h">
+          <ContainerScroll
+            titleComponent={
+              <div className="hero__c nb-hero__c">
+                <h1 id="hero-h">A help board for your neighborhood</h1>
+                <p className="hero__lead">Post a small need, like a ride or a borrowed drill, and neighbors within 2 km can offer to help. Your street address stays private until you accept.</p>
+                <div className="btn-row">
+                  <DemoButton />
+                  <a className="btn btn--secondary" href="#sign-in">Sign in to post</a>
+                </div>
               </div>
-            </div>
-            <div className="hero__window" role="img" aria-label={`The board near Central Square: ${DEMO_NEEDS.length} requests, the ride to the pharmacy open with an offer from Sam L.`}>
-              <div className="ly-piece ui ui-panel nb-win" aria-hidden="true">
+            }
+          >
+            <div className="h-full" role="img" aria-label={`The board near Central Square: ${DEMO_NEEDS.length} requests, the ride to the pharmacy open with an offer from Sam L.`}>
+              <div className="ui ui-panel nb-win nb-win--card" aria-hidden="true">
                 <div className="nb-win__bar">
                   <span className="ui-dots"><i /><i /><i /></span>
                   <span>Needs <i>/</i> <b>Nearby</b></span>
@@ -210,7 +227,7 @@ function Landing() {
                 </div>
               </div>
             </div>
-          </div></div>
+          </ContainerScroll>
         </section>
 
         <section className="section" id="how" aria-labelledby="how-h">
