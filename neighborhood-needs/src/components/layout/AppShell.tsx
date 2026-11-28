@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { House, Plus, SignOut } from '@phosphor-icons/react'
 import { ThemeSwitch } from '../ui/ThemeSwitch'
 import { Logo } from '../ui/Logo'
+import { TopographyBackdrop } from '../ui/TopographyBackdrop'
 import { useAuth } from '../../hooks/useAuth'
 import { OfflineBanner } from '../common/OfflineBanner'
 import { NotificationBell } from '../notifications/NotificationBell'
@@ -28,7 +29,8 @@ export function AppShell() {
   const location = useLocation()
 
   return (
-    <div className="min-h-screen bg-[var(--color-bg)] text-[var(--color-text)]">
+    <div className="min-h-screen text-[var(--color-text)]">
+      <TopographyBackdrop />
       <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-full focus:bg-[var(--color-surface)] focus:px-4 focus:py-2 focus:text-[var(--color-text)]">Skip to content</a>
       {isDemo && <DemoBar onLeave={() => void signOut()} />}
       <OfflineBanner />
