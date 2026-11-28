@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import { LoginForm } from '../components/auth/LoginForm'
 import { useAuth, enableDemoMode } from '../hooks/useAuth'
@@ -6,6 +6,7 @@ import { NeighborhoodPulse, type PulseStage } from '../components/ui/Neighborhoo
 import { DEMO_NEEDS } from '../lib/demoData'
 import { useTasteKit } from '../lib/tasteKit'
 import { ContainerScroll } from '../components/ui/container-scroll-animation'
+import { Typewriter } from '../components/ui/typewriter-text'
 import { LogoMark } from '../components/ui/Logo'
 import { ThemeSwitch } from '../components/ui/ThemeSwitch'
 import { TopographyBackdrop } from '../components/ui/TopographyBackdrop'
@@ -35,7 +36,13 @@ html[data-type] body { background: transparent; color: var(--ink); }
 html[data-theme="dark"][data-ground="sky"] { --ground-bg: #132330; --ground-surface: #1a2c3a; --ground-ink: #e6edf2; --ground-muted: #9fb0bd; --ground-accent: #38bdf8; }
 html[data-theme="dark"] .ui { --fx-bg: #151718; --fx-surface: #1c1f21; --fx-ink: #f3f4f4; --fx-muted: #a3a8ab; --fx-accent: #38bdf8; }
 #root { display: contents; }
-.hero--centred .hero__lead, #privacy .mo-la__sub { color: var(--ink); }
+.hero--centred .hero__lead, #privacy .nb-statement__sub { color: var(--ink); }
+.nb-statement { display: grid; margin: 0; font-family: var(--font-display); font-weight: var(--display-weight); font-size: clamp(56px, 9vw, 168px); line-height: 0.98; letter-spacing: -0.04em; color: var(--ink); max-width: 13ch; }
+.nb-statement > span { grid-area: 1 / 1; }
+.nb-statement__ghost { visibility: hidden; }
+.nb-statement__type .animate-pulse { color: var(--action); font-weight: 400; margin-left: 0.02em; }
+.nb-statement__sub { margin-top: var(--s-6); max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; }
+@media (max-width: 639px) { .nb-statement { font-size: clamp(44px, 14vw, 88px); } }
 /* the hero: the title over the board, which lifts from tilted to flat as you scroll */
 main > section.nb-hero { position: relative; height: auto; padding: 0; }
 .container-scroll { scroll-snap-align: start; }
@@ -132,6 +139,30 @@ export function LoginPage() {
   if (user && profile) return <Navigate to="/" replace />
   if (user && !profile) return <Navigate to="/profile-setup" replace />
   return <Landing />
+}
+
+const STATEMENT = 'Your address stays yours'
+
+/** The privacy statement types itself out once it scrolls into view; the full line holds its space. */
+function PrivacyStatement() {
+  const ref = useRef<HTMLHeadingElement>(null)
+  const [seen, setSeen] = useState(false)
+  const reduce = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  useEffect(() => {
+    const el = ref.current
+    if (!el || reduce) return
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect() } }, { threshold: 0.5 })
+    io.observe(el)
+    return () => io.disconnect()
+  }, [reduce])
+  return (
+    <h2 ref={ref} id="privacy-h" className="nb-statement" aria-label={STATEMENT}>
+      <span className="nb-statement__ghost" aria-hidden="true">{STATEMENT}</span>
+      <span className="nb-statement__live" aria-hidden="true">
+        {reduce ? STATEMENT : <Typewriter text={STATEMENT} speed={85} cursor="|" start={seen} className="nb-statement__type" />}
+      </span>
+    </h2>
+  )
 }
 
 function startDemo() {
@@ -255,10 +286,10 @@ function Landing() {
           </div>
         </section>
 
-        <section className="section" id="privacy" data-moment="letters-assemble" data-moment-opts='{"from": 1, "to": 0.15}' aria-labelledby="privacy-h">
+        <section className="section" id="privacy" aria-labelledby="privacy-h">
           <div className="wrap">
-            <h2 className="mo-la__type" id="privacy-h">Your address stays yours</h2>
-            <p className="mo-la__sub">Neighbors see the area and the distance, like Near Central Square, 0.8 km. Your street address goes only to the neighbor whose offer you accept.</p>
+            <PrivacyStatement />
+            <p className="nb-statement__sub">Neighbors see the area and the distance, like Near Central Square, 0.8 km. Your street address goes only to the neighbor whose offer you accept.</p>
             <div className="ui ui-panel nb-seen" role="img" aria-label="What a neighbor sees: Maya R., near Central Square, 0.8 km away, a ride to the pharmacy">
               <div className="nb-row"><span className="ui-avatar" data-tone="1" aria-hidden="true">MR</span><b>Maya R. · Ride to pharmacy</b><em>0.8 km</em><span>Near Central Square · street address hidden</span></div>
               <div className="nb-row"><span className="ui-avatar" data-tone="4" aria-hidden="true">JP</span><b>Jordan P. · Grocery pickup</b><em>1.9 km</em><span>Inman Square · street address hidden</span></div>
