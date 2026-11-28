@@ -6,6 +6,7 @@ import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../components/common/ToastProvider'
 import { CATEGORY_LABELS, URGENCY_LABELS, URGENCY_STYLES, kmLabel } from '../lib/format'
 import { approxAreaLabel } from '../lib/geo'
+import { DEMO_NEEDS } from '../lib/demoData'
 
 interface NeedDetail {
   id: string
@@ -29,7 +30,7 @@ interface NeedDetail {
 
 export function NeedDetailPage() {
   const { id } = useParams()
-  const { user } = useAuth()
+  const { user, isDemo } = useAuth()
   const { push } = useToast()
   const navigate = useNavigate()
   const [need, setNeed] = useState<NeedDetail | null>(null)
@@ -40,17 +41,32 @@ export function NeedDetailPage() {
   async function load() {
     if (!id) return
     setLoading(true)
+    if (isDemo) {
+      // Demo needs live in memory, not in Supabase.
+      const demo = DEMO_NEEDS.find((n) => n.id === id)
+      setNeed(demo ? { ...demo, required_skills: [], required_items: [], active_claim_id: null } : null)
+      setLoading(false)
+      return
+    }
     const { data, error } = await supabase.rpc('get_need_safe_detail', { p_need_id: id })
     setLoading(false)
     if (error) { push(error.message, 'error'); return }
     setNeed(data as NeedDetail)
   }
 
-  useEffect(() => { void load() }, [id])
+  useEffect(() => { void load() }, [id, isDemo])
 
   async function claim() {
     if (!id) return
     setClaiming(true)
+    if (isDemo) {
+      // Same feedback as a real claim, but nothing is saved and there is no claim page to open.
+      await new Promise((resolve) => setTimeout(resolve, 650))
+      setClaiming(false)
+      setClaimed(true)
+      push('Claimed. In demo mode nothing is saved.')
+      return
+    }
     const { data, error } = await supabase.rpc('claim_need', { p_need_id: id })
     setClaiming(false)
     if (error) { push(error.message.includes('claimed') ? 'Someone else claimed this' : error.message, 'error'); void load(); return }
@@ -63,6 +79,11 @@ export function NeedDetailPage() {
 
   async function cancelNeed() {
     if (!id) return
+    if (isDemo) {
+      setNeed((n) => (n ? { ...n, status: 'cancelled' } : n))
+      push('Need cancelled. In demo mode nothing is saved.')
+      return
+    }
     const { error } = await supabase.rpc('cancel_need', { p_need_id: id })
     if (error) return push(error.message, 'error')
     push('Need cancelled.')
