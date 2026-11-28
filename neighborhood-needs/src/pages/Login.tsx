@@ -5,12 +5,13 @@ import { useAuth, enableDemoMode } from '../hooks/useAuth'
 import { NeighborhoodPulse, type PulseStage } from '../components/ui/NeighborhoodPulse'
 import { DEMO_NEEDS } from '../lib/demoData'
 import { useTasteKit } from '../lib/tasteKit'
+import { LogoMark } from '../components/ui/Logo'
 
 /*
   tasteskill 2.5.1 deal (plan line 2), built exactly as dealt:
-  kind software · hero centred · palette mint-pink-accounts (off-white ground, one deep green accent:
-  the green of a street sign, plain and public, which suits a board run by neighbors) · type geist ·
-  radius round (a consumer app) · lit ground sage behind the hero window · nav-centre (nav-cards was
+  kind software · hero centred · palette mint-pink-accounts recoloured to the app's sky blue at the client's request
+  (off-white ground, one sky-blue accent shared with the signed-in app) · type geist ·
+  radius round (a consumer app) · lit ground sky behind the hero window · nav-centre (nav-cards was
   dealt, but the page has no photographs for its picture cards, so it was dealt again without them) ·
   footer-dark · close-type · rhythm space · buttons arrow · mark initial · moment letters-assemble
   (the privacy statement) · no shader effect.
@@ -137,7 +138,7 @@ function Landing() {
       <header className="nav nav--centre">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
-          <a className="nav__logo" href="#top" aria-label="Neighborhood Needs"><span className="mark mark--initial" aria-hidden="true">N</span><span className="nb-name">Neighborhood Needs</span></a>
+          <a className="nav__logo" href="#top" aria-label="Neighborhood Needs"><LogoMark size={28} /><span className="nb-name">Neighborhood Needs</span></a>
           <nav className="nav__links" aria-label="Main">
             <div className="nav__item"><a className="nav__link" href="#how">Steps</a></div>
             <div className="nav__item"><a className="nav__link" href="#privacy">Privacy</a></div>
@@ -220,7 +221,7 @@ function Landing() {
                 </ol>
               </div>
               <div className="span-6 start-7">
-                <div className="nb-map" data-theme="light" style={{ ['--color-primary' as string]: '#1f6b3a', ['--color-accent' as string]: '#d9822b' }}>
+                <div className="nb-map" data-theme="light" style={{ ['--color-primary' as string]: '#0369a1', ['--color-accent' as string]: '#c2410c' }}>
                   <NeighborhoodPulse titles={DEMO_NEEDS.map((n) => n.title)} onStage={onStage} />
                 </div>
               </div>
@@ -331,7 +332,7 @@ function Landing() {
           <div className="closing__links">
             <div className="grid">
               <div className="span-6 stack-4">
-                <a className="nav__logo" href="#top">Neighborhood Needs</a>
+                <a className="nav__logo" href="#top"><LogoMark size={28} />Neighborhood Needs</a>
                 <p className="footer__lede">A help board for neighbors, made for the CSC Winter Sparkathon.</p>
               </div>
               <div className="span-2 footer__col"><h3>Board</h3><ul><li><a href="#how">Steps</a></li><li><a href="#features">Features</a></li></ul></div>

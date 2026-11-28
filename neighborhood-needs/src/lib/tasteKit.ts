@@ -13,7 +13,7 @@ const HTML_ATTRS: Record<string, string> = {
   lang: 'en',
   'data-type': 'software',
   'data-radius': 'round',
-  'data-ground': 'sage',
+  'data-ground': 'sky',
   'data-buttons': 'arrow',
   'data-motion': '',
 }
@@ -31,9 +31,9 @@ const METAS: Record<string, string> = {
 
 const PALETTE = `:root {
   --p-bg: #f8f8f8; --p-surface: #eeeeee; --p-ink: #0a0a0a; --p-muted: #6a6a6a;
-  --p-accent: #1f6b3a; --p-accent-ink: #ffffff; --p-action: #1f6b3a; --p-action-ink: #ffffff;
+  --p-accent: #0369a1; --p-accent-ink: #ffffff; --p-action: #0369a1; --p-action-ink: #ffffff;
   --p-inv-bg: #0a0a0a; --p-inv-surface: #171717; --p-inv-ink: #f8f8f8; --p-inv-muted: #939393;
-  --p-inv-accent: #1f6b3a; --p-inv-accent-ink: #ffffff; --p-inv-action: #1f6b3a; --p-inv-action-ink: #ffffff;
+  --p-inv-accent: #38bdf8; --p-inv-accent-ink: #082f49; --p-inv-action: #38bdf8; --p-inv-action-ink: #082f49;
   --font-display: "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
