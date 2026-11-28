@@ -238,7 +238,7 @@ function Landing() {
           </div>
         </section>
 
-        <section className="section" id="privacy" data-moment="letters-assemble" aria-labelledby="privacy-h">
+        <section className="section" id="privacy" data-moment="letters-assemble" data-moment-opts='{"from": 1, "to": 0.15}' aria-labelledby="privacy-h">
           <div className="wrap">
             <h2 className="mo-la__type" id="privacy-h">Your address stays yours</h2>
             <p className="mo-la__sub">Neighbors see the area and the distance, like Near Central Square, 0.8 km. Your street address goes only to the neighbor whose offer you accept.</p>
