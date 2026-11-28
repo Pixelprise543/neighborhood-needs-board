@@ -185,6 +185,35 @@ textarea {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
+/* ---- Select menus ------------------------------------------------------ */
+/* Native arrow replaced with a theme-coloured chevron; the open list gets solid theme colours
+   (the field's translucent background would otherwise fall back to the OS's white). */
+select.input {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 2.75rem;
+  cursor: pointer;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2393aabc' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.95rem center;
+  background-size: 1rem;
+}
+[data-theme="light"] select.input {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23567086' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+}
+select.input option {
+  background-color: var(--color-bg);
+  color: var(--color-text);
+}
+select.input option:checked {
+  background-color: #0c4a6e;
+  color: #e0f2fe;
+}
+[data-theme="light"] select.input option:checked {
+  background-color: #bae6fd;
+  color: #0f2942;
+}
+
 /* ---- Neighborhood pulse map -------------------------------------------- */
 .nb-streets line { stroke: var(--color-border); stroke-width: 10; stroke-linecap: round; }
 .nb-traffic line { stroke: var(--color-primary); stroke-opacity: 0.35; stroke-width: 1.5; stroke-dasharray: 3 14; stroke-linecap: round; }
