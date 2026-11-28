@@ -27,14 +27,14 @@ export const ContainerScroll = ({
 
   const rotate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [20, 0])
   const scale = useTransform(scrollYProgress, [0, 1], reduce ? [1, 1] : isMobile ? [0.7, 0.9] : [1.05, 1])
-  const translate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -16])
+  const translate = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [0, -8])
 
   return (
     // Two screens tall with the stage pinned: the first screen shows the card tilted back, scrolling one
     // screen lifts it flat, and the page can stop at both (scroll-snap marks on the outer box and the half).
     <div className="container-scroll relative h-[200svh]" ref={containerRef}>
       <span className="container-scroll__half" aria-hidden="true" />
-      <div className="sticky top-0 flex h-svh w-full flex-col justify-center px-2 pt-[72px] md:px-20" style={{ perspective: '1000px' }}>
+      <div className="sticky top-0 flex h-svh w-full flex-col px-2 pb-6 pt-[calc(72px+clamp(16px,4svh,48px))] md:px-20" style={{ perspective: '1000px' }}>
         <Header translate={translate} titleComponent={titleComponent} />
         <Card rotate={rotate} translate={translate} scale={scale}>
           {children}
@@ -45,7 +45,7 @@ export const ContainerScroll = ({
 }
 
 export const Header = ({ translate, titleComponent }: { translate: MotionValue<number>; titleComponent: React.ReactNode }) => (
-  <motion.div style={{ translateY: translate }} className="mx-auto max-w-5xl text-center">
+  <motion.div style={{ translateY: translate }} className="mx-auto max-w-5xl shrink-0 text-center">
     {titleComponent}
   </motion.div>
 )
@@ -66,7 +66,7 @@ export const Card = ({
       scale,
       boxShadow: '0 9px 20px #0000002e, 0 37px 37px #00000026, 0 84px 50px #00000017, 0 149px 60px #00000008',
     }}
-    className="mx-auto mt-8 h-[min(30rem,52svh)] w-full max-w-5xl rounded-[30px] border-4 border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] p-2 md:h-[min(40rem,56svh)] md:p-4"
+    className="mx-auto mt-[clamp(16px,4svh,40px)] min-h-[200px] w-full max-w-5xl flex-1 md:max-h-[40rem] rounded-[30px] border-4 border-[var(--color-border-strong)] bg-[var(--color-surface-muted)] p-2 md:p-4"
   >
     <div className="h-full w-full overflow-hidden rounded-2xl bg-[var(--color-surface)] md:rounded-2xl">
       {children}
