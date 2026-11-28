@@ -1,36 +1,10 @@
-import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { House, Plus, SignOut } from '@phosphor-icons/react'
-import { Moon as MoonIcon, Sun as SunIcon } from 'lucide-react'
-import { ExpandableTabs } from '../ui/expandable-tabs'
+import { ThemeSwitch } from '../ui/ThemeSwitch'
 import { Logo } from '../ui/Logo'
 import { useAuth } from '../../hooks/useAuth'
-import { getStoredTheme, setTheme, type Theme } from '../../lib/theme'
 import { OfflineBanner } from '../common/OfflineBanner'
 import { NotificationBell } from '../notifications/NotificationBell'
-
-function ThemeSwitch() {
-  const [theme, setThemeState] = useState<Theme>(() => getStoredTheme())
-  useEffect(() => {
-    const sync = () => setThemeState((document.documentElement.dataset.theme as Theme) || getStoredTheme())
-    const obs = new MutationObserver(sync)
-    obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
-    return () => obs.disconnect()
-  }, [])
-  // The animated pill: the chosen theme opens to show its name, the other stays an icon.
-  return (
-    <ExpandableTabs
-      tabs={[{ title: 'Light', icon: SunIcon }, { title: 'Dark', icon: MoonIcon }]}
-      selected={theme === 'light' ? 0 : 1}
-      onChange={(index) => {
-        if (index === 0) { setTheme('light'); setThemeState('light') }
-        if (index === 1) { setTheme('dark'); setThemeState('dark') }
-      }}
-      activeColor="!bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]"
-      className="theme-tabs !gap-0.5 !rounded-full !border-[var(--color-border-strong)] !bg-[var(--color-bg)] !p-1 !shadow-none"
-    />
-  )
-}
 
 function DemoBar({ onLeave }: { onLeave: () => void }) {
   return (

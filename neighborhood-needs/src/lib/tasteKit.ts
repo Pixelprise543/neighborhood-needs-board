@@ -40,6 +40,13 @@ const PALETTE = `:root {
   --display-weight: 500;
   --display-tracking: -0.035em;
   --display-tracking-xl: -0.045em;
+}
+/* the dark theme: the same tokens as the signed-in app's dark mode */
+html[data-theme="dark"] {
+  --p-bg: #0c0d0e; --p-surface: #151718; --p-ink: #f3f4f4; --p-muted: #a3a8ab;
+  --p-accent: #38bdf8; --p-accent-ink: #082f49; --p-action: #38bdf8; --p-action-ink: #082f49;
+  --p-inv-bg: #151718; --p-inv-surface: #1c1f21; --p-inv-ink: #f3f4f4; --p-inv-muted: #a3a8ab;
+  --p-inv-accent: #38bdf8; --p-inv-accent-ink: #082f49; --p-inv-action: #38bdf8; --p-inv-action-ink: #082f49;
 }`
 
 function addLink(href: string) {
@@ -62,10 +69,6 @@ export function useTasteKit(pageCss: string) {
     const root = document.documentElement
     const before: Record<string, string | null> = {}
     for (const [k, v] of Object.entries(HTML_ATTRS)) { before[k] = root.getAttribute(k); root.setAttribute(k, v) }
-    const theme = root.getAttribute('data-theme')
-    root.removeAttribute('data-theme')
-    const colorScheme = root.style.colorScheme
-    root.style.colorScheme = 'light'
     const oldTitle = document.title
     document.title = 'Neighborhood Needs: a help board for your neighborhood'
 
@@ -79,9 +82,6 @@ export function useTasteKit(pageCss: string) {
       document.head.appendChild(el)
       added.push(el)
     }
-    const themeMeta = document.querySelector('meta[name="theme-color"]')
-    const oldThemeColor = themeMeta?.getAttribute('content') ?? null
-    themeMeta?.setAttribute('content', '#f8f8f8')
 
     let cancelled = false
     void Promise.all(STYLES.map(addLink)).then((links) => {
@@ -106,11 +106,8 @@ export function useTasteKit(pageCss: string) {
       added.forEach((el) => el.remove())
       document.querySelectorAll('[data-taste-kit]').forEach((el) => el.remove())
       for (const [k, v] of Object.entries(before)) { if (v === null) root.removeAttribute(k); else root.setAttribute(k, v) }
-      if (theme) root.setAttribute('data-theme', theme)
-      root.style.colorScheme = colorScheme
       root.classList.remove('m-enter', 'm-enter-done', 'mo-js', 'mo-safe')
       document.title = oldTitle
-      if (themeMeta && oldThemeColor) themeMeta.setAttribute('content', oldThemeColor)
     }
   }, [pageCss])
 

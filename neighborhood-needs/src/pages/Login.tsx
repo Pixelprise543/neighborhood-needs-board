@@ -6,6 +6,8 @@ import { NeighborhoodPulse, type PulseStage } from '../components/ui/Neighborhoo
 import { DEMO_NEEDS } from '../lib/demoData'
 import { useTasteKit } from '../lib/tasteKit'
 import { LogoMark } from '../components/ui/Logo'
+import { ThemeSwitch } from '../components/ui/ThemeSwitch'
+import { TopographyBackdrop } from '../components/ui/TopographyBackdrop'
 
 /*
   tasteskill 2.5.1 deal (plan line 2), built exactly as dealt:
@@ -26,10 +28,15 @@ const URGENCY: Record<string, string> = { low: 'Low urgency', medium: 'Medium ur
 const initials = (name: string) => name.split(/\s+/).map((p) => p[0]).join('').slice(0, 2)
 
 const PAGE_CSS = `
-html[data-type] body { background: var(--bg); color: var(--ink); }
+html[data-type] { background: var(--bg); }
+html[data-type] body { background: transparent; color: var(--ink); }
+/* dark theme: the lit sky ground and the drawn UI follow the app's dark tokens */
+html[data-theme="dark"][data-ground="sky"] { --ground-bg: #132330; --ground-surface: #1a2c3a; --ground-ink: #e6edf2; --ground-muted: #9fb0bd; --ground-accent: #38bdf8; }
+html[data-theme="dark"] .ui { --fx-bg: #151718; --fx-surface: #1c1f21; --fx-ink: #f3f4f4; --fx-muted: #a3a8ab; --fx-accent: #38bdf8; }
 #root { display: contents; }
 .hero--centred .hero__lead, #privacy .mo-la__sub { color: var(--ink); }
 @media (max-width: 439px) { .nav__bar .nav__logo .nb-name { display: none; } }
+@media (min-width: 480px) and (max-width: 1023px) { .nav:not(.is-open) .nav__actions > .nb-theme { display: flex; } }
 
 /* the hero window: the board's list beside the open request, in the kit's ui tokens */
 .nb-win { display: grid; grid-template-rows: auto 1fr; text-align: left; }
@@ -135,6 +142,7 @@ function Landing() {
 
   return (
     <>
+      <TopographyBackdrop />
       <header className="nav nav--centre">
         <div className="wrap nav__bar">
           <a className="skip-link" href="#top">Skip to content</a>
@@ -145,6 +153,7 @@ function Landing() {
             <div className="nav__item"><a className="nav__link" href="#features">Features</a></div>
           </nav>
           <div className="nav__actions">
+            <ThemeSwitch className="nb-theme" />
             <a className="nav__link" href="#sign-in">Sign in</a>
             <DemoButton />
           </div>
@@ -221,7 +230,7 @@ function Landing() {
                 </ol>
               </div>
               <div className="span-6 start-7">
-                <div className="nb-map" data-theme="light" style={{ ['--color-primary' as string]: '#0369a1', ['--color-accent' as string]: '#c2410c' }}>
+                <div className="nb-map">
                   <NeighborhoodPulse titles={DEMO_NEEDS.map((n) => n.title)} onStage={onStage} />
                 </div>
               </div>
