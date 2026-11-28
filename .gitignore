@@ -12,3 +12,10 @@ dist/
 Thumbs.db
 .idea/
 *.log
+
+# Cook and taste-skill run state
+cook/
+.taste-skill/
+neighborhood-needs/.taste-skill/
+shots/
+neighborhood-needs/shots/
