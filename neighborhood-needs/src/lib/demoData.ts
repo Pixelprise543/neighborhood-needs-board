@@ -1,5 +1,5 @@
 import type { SafeNeed } from '../types/domain'
-import type { Profile } from '../types/domain'
+import type { Notification, Profile } from '../types/domain'
 
 export const DEMO_PROFILE: Profile = {
   id: 'demo-user',
@@ -95,5 +95,18 @@ export const DEMO_NEEDS: SafeNeed[] = [
     distance_km: 1.9,
     poster: { id: 'demo-p3', display_name: 'Jordan P.', tags: ['Errands', 'Cooking'], avg_rating: 4.7, rating_count: 8, completed_helps: 6 },
     is_own: false,
+  },
+]
+/** Sample inbox for demo mode, so the Notifications screen never asks Supabase about the fake user. */
+export const DEMO_NOTIFICATIONS: Notification[] = [
+  {
+    id: 'demo-n1', user_id: 'demo-user', type: 'need_match', title: 'A nearby need matches your skills',
+    body: 'Help setting up a new laptop (Tech help) is 1.4 km from you.', need_id: 'demo-2', claim_id: null,
+    actor_profile_id: 'demo-p2', read_at: null, created_at: new Date(Date.now() - 1000 * 60 * 18).toISOString(),
+  },
+  {
+    id: 'demo-n2', user_id: 'demo-user', type: 'need_match', title: 'Someone near you needs a ride',
+    body: 'Ride to pharmacy this afternoon is 0.8 km from you.', need_id: 'demo-1', claim_id: null,
+    actor_profile_id: 'demo-p1', read_at: new Date(Date.now() - 1000 * 60 * 10).toISOString(), created_at: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
   },
 ]

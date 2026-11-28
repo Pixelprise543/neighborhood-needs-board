@@ -2,14 +2,16 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Bell } from '@phosphor-icons/react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
+import { DEMO_NOTIFICATIONS } from '../../lib/demoData'
 
 export function NotificationBell({ mobile = false, active = false }: { mobile?: boolean; active?: boolean }) {
-  const { user } = useAuth()
+  const { user, isDemo } = useAuth()
   const [count, setCount] = useState(0)
   const instanceId = useId()
 
   useEffect(() => {
     if (!user) return
+    if (isDemo) { setCount(DEMO_NOTIFICATIONS.filter((n) => !n.read_at).length); return }
     let cancelled = false
 
     async function load() {
@@ -26,7 +28,7 @@ export function NotificationBell({ mobile = false, active = false }: { mobile?: 
       cancelled = true
       void supabase.removeChannel(channel)
     }
-  }, [user?.id, instanceId])
+  }, [user?.id, instanceId, isDemo])
 
   // Ring the bell only when the unread count goes up, not on first load.
   const prevCount = useRef<number | null>(null)

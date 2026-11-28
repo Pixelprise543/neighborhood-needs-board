@@ -22,7 +22,7 @@ const schema = z.object({
 })
 
 export function PostNeedForm() {
-  const { profile } = useAuth()
+  const { profile, isDemo } = useAuth()
   const { push } = useToast()
   const navigate = useNavigate()
   const [title, setTitle] = useState('')
@@ -106,6 +106,12 @@ export function PostNeedForm() {
       required_items: items.split(',').map((s) => s.trim()).filter(Boolean),
       lat: location.lat, lng: location.lng, zip: location.zip || zipInput, location_label: location.locationLabel,
       ai_extracted: !!ai && !aiStale,
+    }
+
+    if (isDemo) {
+      push('Demo mode: your need is ready to post. Nothing was sent to real neighbors.')
+      navigate('/')
+      return
     }
 
     if (!navigator.onLine) {
