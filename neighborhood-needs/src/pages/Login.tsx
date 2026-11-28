@@ -7,6 +7,7 @@ import { DEMO_NEEDS } from '../lib/demoData'
 import { useTasteKit } from '../lib/tasteKit'
 import { ContainerScroll } from '../components/ui/container-scroll-animation'
 import { Typewriter } from '../components/ui/typewriter-text'
+import { WordPullUp } from '../components/ui/word-pull-up'
 import { LogoMark } from '../components/ui/Logo'
 import { ThemeSwitch } from '../components/ui/ThemeSwitch'
 import { TopographyBackdrop } from '../components/ui/TopographyBackdrop'
@@ -209,11 +210,11 @@ function Landing() {
       </header>
 
       <main id="top">
-        <section className="nb-hero" data-enter aria-labelledby="hero-h">
+        <section className="nb-hero" aria-labelledby="hero-h">
           <ContainerScroll
             titleComponent={
               <div className="hero__c nb-hero__c">
-                <h1 id="hero-h">A help board for your neighborhood</h1>
+                <WordPullUp id="hero-h" words="A help board for your neighborhood" className="drop-shadow-none" />
                 <p className="hero__lead">Post a small need, like a ride or a borrowed drill, and neighbors within 2 km can offer to help. Your street address stays private until you accept.</p>
                 <div className="btn-row">
                   <DemoButton />
