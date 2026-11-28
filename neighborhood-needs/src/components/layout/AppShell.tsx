@@ -3,6 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import { House, Plus, SignOut } from '@phosphor-icons/react'
 import { Moon as MoonIcon, Sun as SunIcon } from 'lucide-react'
 import { ExpandableTabs } from '../ui/expandable-tabs'
+import { Logo } from '../ui/Logo'
 import { useAuth } from '../../hooks/useAuth'
 import { getStoredTheme, setTheme, type Theme } from '../../lib/theme'
 import { OfflineBanner } from '../common/OfflineBanner'
@@ -59,9 +60,9 @@ export function AppShell() {
       <OfflineBanner />
       <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
         <div className="page-wrap flex h-[72px] items-center gap-6">
-          <Link to="/" className="flex items-center gap-2.5 rounded-full text-[20px] font-medium tracking-[-0.02em]">
-            <span className="grid h-8 w-8 place-items-center rounded-[10px] bg-[var(--color-text)] text-[16px] font-semibold text-[var(--color-bg)]" aria-hidden="true">N</span>
-            <span className="hidden sm:inline">Neighborhood Needs</span>
+          <Link to="/" className="rounded-xl" aria-label="Neighborhood Needs, board">
+            <span className="sm:hidden"><Logo showName={false} /></span>
+            <span className="hidden sm:inline"><Logo /></span>
           </Link>
 
           <nav className="ml-4 hidden items-center gap-1 md:flex" aria-label="Primary">
