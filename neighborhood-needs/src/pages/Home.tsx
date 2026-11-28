@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowsClockwise, MapPin, PlusCircle, Sparkle } from '@phosphor-icons/react'
+import { ArrowsClockwise, MapPin, PlusCircle } from '@phosphor-icons/react'
 import { supabase } from '../lib/supabase'
 import { useAuth } from '../hooks/useAuth'
 import { useToast } from '../components/common/ToastProvider'
@@ -96,7 +96,7 @@ export function HomePage() {
 
   const emptyAction = useMemo(() => {
     if (tab !== 'nearby') return null
-    if (radius < 10) return <button type="button" onClick={() => setRadius((r) => (r < 5 ? 5 : 10))} className="btn btn-primary"><ArrowsClockwise size={18} aria-hidden="true" />Expand radius</button>
+    if (radius < 10) return <button type="button" onClick={() => setRadius((r) => (r < 5 ? 5 : 10))} className="btn btn-primary"><ArrowsClockwise size={18} aria-hidden="true" />Search farther</button>
     return <Link to="/post-need" className="btn btn-primary"><PlusCircle size={18} aria-hidden="true" />Post a need</Link>
   }, [tab, radius])
 
@@ -108,24 +108,20 @@ export function HomePage() {
 
   return (
     <div className="space-y-6">
-      <section className="surface overflow-hidden enter-rise stagger-1">
-        <div className="grid gap-6 p-6 sm:p-8 lg:grid-cols-[1fr_auto] lg:items-end">
+      <section className="enter-rise stagger-1">
+        <div className="grid gap-6 lg:grid-cols-[1fr_auto] lg:items-end">
           <div>
-            <div className="inline-flex items-center gap-2 rounded-full bg-sky-400/15 px-3 py-1 text-xs font-medium text-sky-400">
-              <Sparkle size={14} weight="fill" aria-hidden="true" />
-              {isDemo ? 'Demo mode' : 'Community-powered help'}
-            </div>
-            <h1 className="mt-3 text-3xl font-semibold tracking-tight text-[var(--color-text)] sm:text-4xl">Needs near you</h1>
+            <h1 className="text-3xl font-semibold tracking-tight text-[var(--color-text)] sm:text-4xl">Needs near you</h1>
             <p className="mt-2 max-w-2xl text-sm text-[var(--color-text-muted)] sm:text-base">
-              {profile?.display_name ? `Welcome back, ${profile.display_name}. ` : ''}Browse local requests, offer a hand, and keep help close to home.
+              {isDemo ? 'You’re in demo mode. ' : profile?.display_name ? `Welcome back, ${profile.display_name}. ` : ''}See what neighbors need, and offer a hand.
             </p>
             <div className="mt-4 flex flex-wrap gap-3 text-sm text-[var(--color-text-muted)]">
               <span className="inline-flex items-center gap-1.5"><MapPin size={16} aria-hidden="true" className="text-emerald-600" />{profile?.location_label || (profile?.zip ? `ZIP ${profile.zip}` : 'Set your location')}</span>
-              <span key={`${tab}-${items.length}`} className="count-in inline-flex items-center gap-1.5 rounded-full bg-[var(--color-surface-muted)] px-3 py-1">{items.length} {tab === 'nearby' ? 'nearby' : tab === 'mine' ? 'posted' : 'claimed'}</span>
+              <span key={`${tab}-${items.length}`} className="count-in">{items.length} {tab === 'nearby' ? 'nearby' : tab === 'mine' ? 'posted' : 'claimed'}</span>
             </div>
           </div>
           <div className="hidden flex-col items-end gap-4 md:flex">
-            <div className="surface-muted hidden w-[300px] overflow-hidden lg:block">
+            <div className="hidden w-[300px] lg:block">
               <NeighborhoodPulse titles={items.length ? items.map((n) => n.title) : DEMO_NEEDS.map((n) => n.title)} className="aspect-[37/26] w-full" />
             </div>
             <Link to="/post-need" className="btn btn-primary"><PlusCircle size={18} aria-hidden="true" />Post a need</Link>
@@ -148,7 +144,7 @@ export function HomePage() {
 
       {tab === 'mine' && queued.length > 0 && (
         <div className="rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900" role="status">
-          <div className="font-semibold">Pending sync</div>
+          <div className="font-semibold">Waiting to post</div>
           <div className="mt-1 space-y-1 text-amber-800">
             {queued.map((q) => <div key={q.id}>{String((q.payload as any).title || 'Queued need')} — {q.status === 'failed' ? `Failed: ${q.error}` : 'Waiting for connection'}</div>)}
           </div>
@@ -161,7 +157,7 @@ export function HomePage() {
         <div className="enter-rise stagger-4">
           <EmptyState
             title={tab === 'nearby' ? 'No needs nearby yet' : tab === 'mine' ? 'You haven’t posted a need' : 'No claims yet'}
-            body={tab === 'nearby' ? 'Try expanding your radius or be the first to ask for help in your area.' : tab === 'mine' ? 'When you post a need, it will show up here for easy tracking.' : 'When you claim a neighbor’s need, it will appear here.'}
+            body={tab === 'nearby' ? 'Try searching farther, or be the first to ask for help nearby.' : tab === 'mine' ? 'When you post a need, it will show up here for easy tracking.' : 'When you claim a neighbor’s need, it will appear here.'}
             action={emptyAction ?? (tab === 'mine' ? <Link to="/post-need" className="btn btn-primary"><PlusCircle size={18} aria-hidden="true" />Post a need</Link> : undefined)}
           />
         </div>

@@ -101,9 +101,8 @@ export function ProfileSetupForm() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="surface p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-sky-400"><MapPin size={14} weight="fill" aria-hidden="true" />Profile setup</div>
-        <h1 className="mt-3 section-title">Set up your neighborhood profile</h1>
-        <p className="section-sub">Your exact location is only shared with claim participants. Others see approximate area and distance.</p>
+        <h1 className="section-title">Set up your profile</h1>
+        <p className="section-sub">Neighbors see your general area and distance. Your exact address is shared only with the person you’re helping, or who’s helping you.</p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-6">
           <div className="grid gap-5 sm:grid-cols-2">
@@ -116,14 +115,14 @@ export function ProfileSetupForm() {
             </label>
           </div>
 
-          <div className="surface-muted p-4 sm:p-5">
+          <div className="border-t border-[var(--color-border)] pt-5">
             <div className="text-sm font-semibold text-[var(--color-text)]">Your location</div>
             <p className="mt-1 text-sm text-[var(--color-text-muted)]">Used to show nearby needs. You can use device location or enter a ZIP code.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={() => void getDeviceLocation()} className="btn btn-secondary"><Compass size={18} aria-hidden="true" />{locLoading ? 'Locating...' : 'Use my location'}</button>
               <label className="sr-only" htmlFor="zip-input">ZIP code</label>
               <input id="zip-input" value={zipInput} onChange={(e) => setZipInput(e.target.value)} placeholder="ZIP code" className="input sm:max-w-[10rem]" inputMode="numeric" autoComplete="postal-code" />
-              <button type="button" onClick={() => void lookupZip()} className="btn btn-secondary">Lookup ZIP</button>
+              <button type="button" onClick={() => void lookupZip()} className="btn btn-secondary">Find ZIP</button>
             </div>
             <div className="mt-3 text-sm text-[var(--color-text-muted)]" aria-live="polite">
               {location ? <span className="inline-flex items-center gap-1.5 text-sky-400"><MapPin size={16} weight="fill" aria-hidden="true" />{location.locationLabel}{location.zip ? ` (${location.zip})` : ''}</span> : 'No location selected yet.'}
@@ -131,7 +130,7 @@ export function ProfileSetupForm() {
           </div>
 
           <fieldset>
-            <legend className="text-sm font-semibold text-[var(--color-text)]">Volunteer tags</legend>
+            <legend className="text-sm font-semibold text-[var(--color-text)]">What you can help with</legend>
             <p className="mt-1 text-sm text-[var(--color-text-muted)]">Pick what you can help with. This improves matching.</p>
             <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3">
               {TAGS.map((tag) => {

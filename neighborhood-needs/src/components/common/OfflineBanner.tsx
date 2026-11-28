@@ -28,7 +28,7 @@ export function OfflineBanner() {
       <div className="banner-in border-b border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-900" role="status" aria-live="polite">
         <div className="page-wrap flex items-center justify-center gap-2 text-center">
           <svg className="check-draw text-emerald-700" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M5 12.5 10 17 19 7" /></svg>
-          <span>Back online. Syncing any queued needs.</span>
+          <span>Back online. Sending any needs you posted offline.</span>
         </div>
       </div>
     )

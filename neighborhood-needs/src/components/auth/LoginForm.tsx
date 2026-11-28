@@ -57,14 +57,14 @@ export function LoginForm() {
           </button>
           <div className="flex items-center gap-3 text-xs text-[var(--color-text-muted)]">
             <div className="h-px flex-1 bg-[var(--color-border)]" />
-            <span>or email link</span>
+            <span>or use your email</span>
             <div className="h-px flex-1 bg-[var(--color-border)]" />
           </div>
           <form onSubmit={onSubmit} className="space-y-4">
             <label className="label" htmlFor="email">Email address
               <input id="email" type="email" required autoComplete="email" inputMode="email" value={email} onChange={(e) => setEmail(e.target.value)} className="input mt-1.5" placeholder="you@example.com" />
             </label>
-            <button disabled={loading || googleLoading} className="btn btn-primary sheen-once w-full">{loading ? 'Sending...' : <><PaperPlaneTilt size={18} aria-hidden="true" />Send magic link</>}</button>
+            <button disabled={loading || googleLoading} className="btn btn-primary sheen-once w-full">{loading ? 'Sending...' : <><PaperPlaneTilt size={18} aria-hidden="true" />Email me a sign-in link</>}</button>
           </form>
         </div>
       )}

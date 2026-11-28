@@ -18,11 +18,7 @@ export function LoginPage() {
       <TopographyBackdrop />
       <div className="page-wrap grid max-w-6xl items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
         <div className="max-w-xl enter-rise stagger-1">
-          <div className="inline-flex items-center gap-2 rounded-full border border-sky-400/20 bg-sky-400/10 px-3 py-1 text-xs font-semibold tracking-wide text-sky-300 backdrop-blur-sm">
-            <span className="live-dot h-1.5 w-1.5 rounded-full bg-sky-400 text-sky-400" aria-hidden="true" />
-            Neighborhood Needs Board
-          </div>
-          <h1 className="mt-5 text-4xl font-semibold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
+          <h1 className="text-4xl font-semibold tracking-tight text-[var(--color-text)] sm:text-5xl lg:text-6xl">
             {['Help,', 'right', 'around', 'the'].map((w, i) => (
               <Fragment key={w}><span className="word-rise" style={{ animationDelay: `${120 + i * 70}ms` }}>{w}</span>{' '}</Fragment>
             ))}
@@ -34,7 +30,7 @@ export function LoginPage() {
             </span>
           </h1>
           <p className="mt-5 max-w-lg text-base leading-7 text-[var(--color-text-muted)] sm:text-lg card-in" style={{ animationDelay: '520ms' }}>
-            Post what you need, get matched with nearby volunteers, and coordinate safely with your community.
+            Ask for a hand with small things, like a ride or a borrowed drill. Neighbors nearby can offer to help.
           </p>
           <div className="surface mt-8 overflow-hidden card-in" style={{ animationDelay: '640ms' }}>
             <NeighborhoodPulse titles={DEMO_NEEDS.map((n) => n.title)} onStage={setStage} className="aspect-[37/26] w-full" />
@@ -42,11 +38,11 @@ export function LoginPage() {
           <ol className="mt-3 grid gap-3 sm:grid-cols-3" aria-label="How it works">
             {([
               ['post', 'Post', 'Describe a need in plain language.', PencilSimple],
-              ['match', 'Match', 'AI finds nearby volunteers.', Sparkle],
-              ['connect', 'Connect', 'Chat and coordinate securely.', ChatCircle],
+              ['match', 'Match', 'We let neighbors nearby know.', Sparkle],
+              ['connect', 'Connect', 'Chat to sort out the details.', ChatCircle],
             ] as const).map(([key, title, body, Icon], i) => (
-              <li key={title} aria-current={stage === key ? 'step' : undefined} className={`step-card surface p-4 card-in ${stage === key ? 'is-active' : ''}`} style={{ animationDelay: `${720 + i * 80}ms` }}>
-                <Icon size={22} aria-hidden="true" className="card-icon mb-2 text-sky-400" />
+              <li key={title} aria-current={stage === key ? 'step' : undefined} className={`step-card card-in ${stage === key ? 'is-active' : ''}`} style={{ animationDelay: `${720 + i * 80}ms` }}>
+                <Icon size={22} aria-hidden="true" className="card-icon mb-2" />
                 <div className="text-sm font-semibold text-[var(--color-text)]">{title}</div>
                 <div className="mt-1 text-sm leading-6 text-[var(--color-text-muted)]">{body}</div>
               </li>

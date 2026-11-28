@@ -1,4 +1,3 @@
-import { FunnelSimple } from '@phosphor-icons/react'
 import { CATEGORY_LABELS, URGENCY_LABELS } from '../../lib/format'
 import { NEED_CATEGORIES, NEED_URGENCIES, type NeedCategory, type NeedUrgency } from '../../types/domain'
 
@@ -21,19 +20,14 @@ export function NeedFilter({
   onUrgency: (v: NeedUrgency | '') => void
 }) {
   return (
-    <section className="surface p-5" aria-label="Filters">
-      <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text)]">
-        <FunnelSimple size={18} aria-hidden="true" className="text-sky-400" />
-        Filter nearby needs
-      </div>
-
-      <div className="mt-4 grid gap-5 lg:grid-cols-[minmax(0,220px)_1fr]">
+    <section aria-label="Filters">
+      <div className="grid gap-5 lg:grid-cols-[minmax(0,220px)_1fr]">
         <label className="label">
           <div className="flex items-center justify-between">
-            <span>Radius</span>
+            <span>Distance</span>
             <span className="text-sky-400">{radius} km</span>
           </div>
-          <input type="range" min={1} max={10} value={radius} onChange={(e) => onRadius(Number(e.target.value))} className="mt-3 w-full accent-sky-400 cursor-pointer" aria-label={`Radius ${radius} kilometers`} />
+          <input type="range" min={1} max={10} value={radius} onChange={(e) => onRadius(Number(e.target.value))} className="mt-3 w-full accent-sky-400 cursor-pointer" aria-label={`Within ${radius} kilometers`} />
           <div className="mt-1 flex justify-between text-[11px] text-[var(--color-text-muted)]"><span>1 km</span><span>10 km</span></div>
         </label>
 

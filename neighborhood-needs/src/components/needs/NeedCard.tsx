@@ -5,18 +5,14 @@ import { approxAreaLabel } from '../../lib/geo'
 import type { SafeNeed } from '../../types/domain'
 
 export function NeedCard({ need, index = 0 }: { need: SafeNeed; index?: number }) {
-  const urgent = need.urgency === 'high' || need.urgency === 'emergency'
   return (
     <Link to={`/needs/${need.id}`} className="surface interactive-card card-in group block p-5 focus-visible:outline-none" style={{ animationDelay: `${Math.min(index, 6) * 75}ms` }}>
       <div className="flex items-start justify-between gap-3">
         <div className="flex flex-wrap items-center gap-2">
-          <span className={`chip border gap-1.5 ${URGENCY_STYLES[need.urgency]}`}>
-            {urgent && <span className="live-dot h-1.5 w-1.5 rounded-full bg-current" aria-hidden="true" />}
-            {URGENCY_LABELS[need.urgency]}
-          </span>
-          <span className="chip border-slate-500/20 bg-slate-500/5 text-slate-400">{CATEGORY_LABELS[need.category]}</span>
-          {need.is_own && <span className="chip border-sky-400/20 bg-sky-400/15 text-sky-300">Your need</span>}
-          {need.status !== 'open' && <span className="chip border-slate-500/30 bg-slate-500/10 text-slate-300 capitalize">{need.status}</span>}
+          <span className={`chip border ${URGENCY_STYLES[need.urgency]}`}>{URGENCY_LABELS[need.urgency]}</span>
+          <span className="text-xs text-[var(--color-text-muted)]">{CATEGORY_LABELS[need.category]}</span>
+          {need.is_own && <span className="text-xs font-medium text-sky-400">Your need</span>}
+          {need.status !== 'open' && <span className="text-xs text-[var(--color-text-muted)] capitalize">{need.status}</span>}
         </div>
         <span className="shrink-0 text-xs text-[var(--color-text-muted)]">{timeAgo(need.created_at)}</span>
       </div>

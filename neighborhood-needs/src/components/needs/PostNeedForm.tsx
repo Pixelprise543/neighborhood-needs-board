@@ -64,7 +64,7 @@ export function PostNeedForm() {
       setItems(extracted.required_items.join(', '))
       push('AI analysis applied. Review before posting.')
     } catch (e) {
-      push(e instanceof Error ? e.message : 'AI extraction failed. Use manual fields.', 'error')
+      push(e instanceof Error ? e.message : 'Couldn’t fill in the details. Add them below.', 'error')
     } finally {
       setAnalyzing(false)
     }
@@ -110,7 +110,7 @@ export function PostNeedForm() {
 
     if (!navigator.onLine) {
       await queueNeed(payload)
-      push('You are offline. Need queued and will sync when online.')
+      push('You are offline. Saved. We’ll post it when you’re back online.')
       navigate('/')
       return
     }
@@ -197,9 +197,8 @@ export function PostNeedForm() {
   return (
     <div className="mx-auto max-w-3xl space-y-6">
       <div className="surface p-6 sm:p-8">
-        <div className="inline-flex items-center gap-2 rounded-full bg-emerald-50 px-3 py-1 text-xs font-medium text-sky-400"><Sparkle size={14} weight="fill" aria-hidden="true" />AI-assisted posting</div>
-        <h1 className="mt-3 section-title">Post a need</h1>
-        <p className="section-sub">Describe what you need. We can extract details and notify nearby volunteers.</p>
+        <h1 className="section-title">Post a need</h1>
+        <p className="section-sub">Say what you need in a sentence or two. We’ll fill in the details and let neighbors nearby know.</p>
 
         <form onSubmit={onSubmit} className="mt-8 space-y-5">
           <label className="label" htmlFor="need-title">Title
@@ -211,7 +210,7 @@ export function PostNeedForm() {
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" onClick={() => void onAnalyze()} disabled={analyzing || !title.trim()} className="btn btn-secondary">
-              <Sparkle size={18} aria-hidden="true" className="text-emerald-600" />{analyzing ? 'Analyzing...' : 'Analyze with AI'}
+              <Sparkle size={18} aria-hidden="true" className="text-emerald-600" />{analyzing ? 'Filling in…' : 'Fill in details for me'}
             </button>
             {aiStale && <span className="text-xs text-amber-700" role="status">Inputs changed since AI analysis; submit will re-check.</span>}
           </div>
@@ -249,17 +248,17 @@ export function PostNeedForm() {
             </label>
           </div>
 
-          <div className="surface-muted p-4 sm:p-5">
-            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text)]"><MapPin size={18} aria-hidden="true" className="text-emerald-600" />Need location</div>
-            <p className="mt-1 text-sm text-[var(--color-text-muted)]">Only claim participants see the exact location after claiming.</p>
+          <div className="border-t border-[var(--color-border)] pt-5">
+            <div className="flex items-center gap-2 text-sm font-semibold text-[var(--color-text)]"><MapPin size={18} aria-hidden="true" className="text-sky-400" />Where is it?</div>
+            <p className="mt-1 text-sm text-[var(--color-text-muted)]">Only the neighbor who offers to help sees the exact address.</p>
             <div className="mt-4 flex flex-col gap-3 sm:flex-row">
               <button type="button" onClick={() => { void getDeviceLocation() }} className="btn btn-secondary"><Compass size={18} aria-hidden="true" />Use my location</button>
               <label className="sr-only" htmlFor="need-zip">ZIP code</label>
               <input id="need-zip" value={zipInput} onChange={(e) => setZipInput(e.target.value)} placeholder="ZIP code" className="input sm:max-w-[10rem]" inputMode="numeric" autoComplete="postal-code" />
-              <button type="button" onClick={() => { void lookupZip() }} className="btn btn-secondary">Lookup ZIP</button>
+              <button type="button" onClick={() => { void lookupZip() }} className="btn btn-secondary">Find ZIP</button>
             </div>
             <div className="mt-3 text-sm text-[var(--color-text-muted)]" aria-live="polite">
-              {location ? <span className="inline-flex items-center gap-1.5 text-sky-400"><MapPin size={16} weight="fill" aria-hidden="true" />{location.locationLabel}{location.zip ? ` (${location.zip})` : ''}</span> : 'No location selected.'}
+              {location ? <span className="inline-flex items-center gap-1.5 text-sky-400"><MapPin size={16} weight="fill" aria-hidden="true" />{location.locationLabel}{location.zip ? ` (${location.zip})` : ''}</span> : 'No location set yet.'}
             </div>
           </div>
 
