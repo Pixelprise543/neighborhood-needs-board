@@ -21,7 +21,7 @@ Help stays local and private: neighbors see only an approximate area and distanc
 ## Operating Context
 
 - Demo mode (localStorage `nnb_demo_mode`) shows four sample needs around Central Square, Cambridge, MA, with fake claim and cancel; judges mostly see this.
-- Real mode uses Supabase auth (Google and email sign-in link), Postgres, Realtime and Leaflet/OpenStreetMap maps.
+- Real mode uses Supabase auth (email sign-in link only; Google sign-in was removed), Postgres, Realtime and Leaflet/OpenStreetMap maps.
 - Posts written offline are queued in IndexedDB and sent on reconnect; other actions need a connection.
 - A light/dark theme switch is part of the app (`nnb_theme`).
 
@@ -30,7 +30,7 @@ Help stays local and private: neighbors see only an approximate area and distanc
 - Screens: landing and sign-in, feed (nearby / mine), post a need, need detail, claim detail with chat and rating, notifications, profile setup.
 - Need kinds: ride, errand, childcare, tech help, tool lending, cooking, other. Urgency: low, medium, high, emergency.
 - Stack: React 19, Vite, TypeScript, Tailwind CSS v4, Supabase, Groq (client-side in this demo build).
-- Sign-in with Google, the email link and Try the demo must keep working.
+- The email sign-in link and Try the demo must keep working; a signed-in session persists on the device.
 
 ## Brand Commitments
 

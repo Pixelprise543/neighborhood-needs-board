@@ -111,10 +111,9 @@ main > section, footer.closing { scroll-snap-align: start; }
 
 /* sign in: the form on the left line, the questions on the split line */
 .signin { display: grid; gap: var(--s-5); margin-top: var(--s-7); max-width: 460px; }
-.signin__google { width: 100%; gap: 10px; }
-.signin .btn--secondary { justify-content: center; background: var(--card, #fff); box-shadow: inset 0 0 0 1px color-mix(in oklch, var(--ink) 16%, transparent); border-radius: var(--r-btn); }
 #privacy { overflow: clip; }
-.signin__form { display: grid; gap: var(--s-4); padding-top: var(--s-5); border-top: 1px solid var(--line); }
+.signin__form { display: grid; gap: var(--s-4); }
+.signin__hint { margin: var(--s-2) 0 0; font-size: 14px; color: var(--muted); }
 .signin__form .btn { width: 100%; }
 .signin__sent { font-size: var(--t-lead); line-height: 1.5; margin: 0; }
 .nb-seen { margin-top: var(--s-7); max-width: 520px; padding: 6px; }
@@ -354,7 +353,7 @@ function Landing() {
             <div className="grid">
               <div className="span-6">
                 <h2 id="signin-h">Sign in to post and offer help</h2>
-                <p className="t-lead">No password. Use Google, or we email you a one-time link.</p>
+                <p className="t-lead">No password. We email you a one-time link, and you stay signed in on this device.</p>
                 <LoginForm variant="landing" />
               </div>
               <div className="span-6 start-7">

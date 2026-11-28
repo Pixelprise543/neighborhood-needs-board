@@ -36,6 +36,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
+  // the user id whose profile has been fetched: until it matches the session, auth is still loading,
+  // so a returning user is never sent to profile setup before their profile arrives
+  const [profileFor, setProfileFor] = useState<string | null>(null)
 
   const demo = isDemoMode()
 
@@ -50,12 +53,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       return
     }
     const { data, error } = await supabase.from('profiles').select('*').eq('id', user.id).maybeSingle()
-    if (error) {
-      console.error(error)
-      setProfile(null)
-      return
-    }
-    setProfile((data as Profile) ?? null)
+    if (error) console.error(error)
+    setProfile(error ? null : ((data as Profile) ?? null))
+    setProfileFor(user.id)
   }
 
   useEffect(() => {
@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session: demo ? DEMO_SESSION : session,
     user: demo ? DEMO_USER : (session?.user ?? null),
     profile,
-    loading,
+    loading: loading || (!demo && !!session?.user && profileFor !== session.user.id),
     isDemo: demo,
     refreshProfile,
     signOut: async () => {
@@ -106,7 +106,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       }
       await supabase.auth.signOut()
     },
-  }), [session, profile, loading, demo])
+  }), [session, profile, loading, demo, profileFor])
 
   return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>
 }
