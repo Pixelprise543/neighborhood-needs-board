@@ -41,3 +41,7 @@ The app runs at http://localhost:5173. For Supabase setup (schema, magic-link em
 ## Security note
 
 `VITE_` environment variables are built into the browser bundle. The Groq key is called from the browser for hackathon speed, so anyone using a deployed copy can read it. Before a real launch, move the Groq calls behind a Supabase Edge Function.
+
+## License
+
+[MIT](LICENSE)
