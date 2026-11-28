@@ -193,7 +193,7 @@ export function HomePage() {
               {groups.map((g, gi) => (
                 <section key={g.key} aria-labelledby={`grp-${g.key}`} className="grid grid-cols-[minmax(0,1fr)] border-t border-[var(--color-border)] md:grid-cols-[150px_minmax(0,1fr)]">
                   <h2 id={`grp-${g.key}`} className="pt-5 text-[15px] font-medium text-[var(--color-text)] md:pt-[22px]">{g.label}</h2>
-                  <ul className="grid grid-cols-[minmax(0,1fr)]">
+                  <ul className="@container grid grid-cols-[minmax(0,1fr)]">
                     {gi === 0 && g.key === 'today' && (
                       <li className="now-line" aria-hidden="true"><span className="tabular">Now, {nowLabel()}</span></li>
                     )}
