@@ -1,6 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
-import { House, Moon, Plus, SignOut, Sun } from '@phosphor-icons/react'
+import { House, Plus, SignOut } from '@phosphor-icons/react'
+import { Moon as MoonIcon, Sun as SunIcon } from 'lucide-react'
+import { ExpandableTabs } from '../ui/expandable-tabs'
 import { useAuth } from '../../hooks/useAuth'
 import { getStoredTheme, setTheme, type Theme } from '../../lib/theme'
 import { OfflineBanner } from '../common/OfflineBanner'
@@ -14,16 +16,18 @@ function ThemeSwitch() {
     obs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] })
     return () => obs.disconnect()
   }, [])
-  const pick = (t: Theme) => { setTheme(t); setThemeState(t) }
+  // The animated pill: the chosen theme opens to show its name, the other stays an icon.
   return (
-    <div className="flex h-11 items-center rounded-full border border-[var(--color-border-strong)] p-1" role="group" aria-label="Theme">
-      {([['light', Sun, 'Light theme'], ['dark', Moon, 'Dark theme']] as const).map(([t, Icon, label]) => (
-        <button key={t} type="button" onClick={() => pick(t)} aria-pressed={theme === t} aria-label={label}
-          className={`grid h-9 w-9 place-items-center rounded-full transition-colors duration-150 ${theme === t ? 'bg-[var(--color-text)] text-[var(--color-bg)]' : 'text-[var(--color-text-muted)] hover:text-[var(--color-text)]'}`}>
-          <Icon size={18} weight={theme === t ? 'fill' : 'regular'} aria-hidden="true" />
-        </button>
-      ))}
-    </div>
+    <ExpandableTabs
+      tabs={[{ title: 'Light', icon: SunIcon }, { title: 'Dark', icon: MoonIcon }]}
+      selected={theme === 'light' ? 0 : 1}
+      onChange={(index) => {
+        if (index === 0) { setTheme('light'); setThemeState('light') }
+        if (index === 1) { setTheme('dark'); setThemeState('dark') }
+      }}
+      activeColor="!bg-[var(--color-primary-soft)] text-[var(--color-primary-text)]"
+      className="theme-tabs !gap-0.5 !rounded-full !border-[var(--color-border-strong)] !bg-[var(--color-bg)] !p-1 !shadow-none"
+    />
   )
 }
 

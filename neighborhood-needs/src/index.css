@@ -345,3 +345,5 @@ select.input option:checked {
   .now-line::before { animation: now-pulse 2.4s var(--ease-out) infinite; }
 }
 @keyframes now-pulse { 0%, 100% { box-shadow: 0 0 0 4px var(--color-primary-soft); } 50% { box-shadow: 0 0 0 7px transparent; } }
+/* The theme pill keeps the 44px row and the round controls of the rest of the bar. */
+.theme-tabs button { border-radius: 999px; min-height: 36px; }
