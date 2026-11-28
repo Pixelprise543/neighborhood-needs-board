@@ -49,7 +49,7 @@ main > section.nb-hero { position: relative; height: auto; padding: 0; }
 .container-scroll { scroll-snap-align: start; }
 .container-scroll__half { position: absolute; top: 100svh; left: 0; width: 1px; height: 1px; scroll-snap-align: start; }
 .nb-hero__c { display: grid; justify-items: center; gap: var(--s-4); max-width: 880px; margin: 0 auto; }
-.nb-hero__c h1 { font: var(--display-weight) clamp(40px, 4.6vw + 8px, 76px)/1.02 var(--font-display); letter-spacing: var(--display-tracking-xl); margin: 0; max-width: 16ch; }
+.nb-hero__c h1 { font: 700 clamp(40px, 4.6vw + 8px, 76px)/1.02 var(--font-display); letter-spacing: var(--display-tracking-xl); margin: 0; max-width: 16ch; }
 .nb-hero__c .hero__lead { max-width: 52ch; font-size: var(--t-lead); line-height: 1.5; color: var(--ink); margin: 0; }
 .nb-hero__c .btn-row { justify-content: center; margin-top: var(--s-3); }
 .nb-win--card { height: 100%; border: 0; border-radius: 0; box-shadow: none; }

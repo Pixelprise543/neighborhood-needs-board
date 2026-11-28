@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react'
 // the app's Tailwind layers while the landing page is open.
 
 const BASE = '/taste/'
-const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap'
+const FONTS = 'https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..500&display=swap'
 const STYLES = [FONTS, 'system.css', 'ui/cards.css', 'motion/motion.css', 'backgrounds/backgrounds.css', 'layout/layout.css', 'ui/base.css', 'ui/window/fragment.css', 'ui/chat/fragment.css']
 const SCRIPTS = ['system.js', 'motion/motion.js', 'layout/layout.js']
 
