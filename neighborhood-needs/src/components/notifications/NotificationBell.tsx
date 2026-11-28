@@ -2,7 +2,7 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { Bell } from '@phosphor-icons/react'
 import { supabase } from '../../lib/supabase'
 import { useAuth } from '../../hooks/useAuth'
-import { DEMO_NOTIFICATIONS } from '../../lib/demoData'
+import { NOTIFICATIONS_CHANGED, demoNotifications } from '../../lib/demoData'
 
 export function NotificationBell({ mobile = false, active = false }: { mobile?: boolean; active?: boolean }) {
   const { user, isDemo } = useAuth()
@@ -11,7 +11,12 @@ export function NotificationBell({ mobile = false, active = false }: { mobile?: 
 
   useEffect(() => {
     if (!user) return
-    if (isDemo) { setCount(DEMO_NOTIFICATIONS.filter((n) => !n.read_at).length); return }
+    if (isDemo) {
+      const sync = () => setCount(demoNotifications().filter((n) => !n.read_at).length)
+      sync()
+      window.addEventListener(NOTIFICATIONS_CHANGED, sync)
+      return () => window.removeEventListener(NOTIFICATIONS_CHANGED, sync)
+    }
     let cancelled = false
 
     async function load() {
@@ -20,12 +25,15 @@ export function NotificationBell({ mobile = false, active = false }: { mobile?: 
     }
 
     void load()
+    const onChanged = () => { void load() }
+    window.addEventListener(NOTIFICATIONS_CHANGED, onChanged)
     const channel = supabase.channel(`notif-bell-${user.id}-${instanceId}`)
       .on('postgres_changes', { event: '*', schema: 'public', table: 'notifications', filter: `user_id=eq.${user.id}` }, () => { void load() })
       .subscribe()
 
     return () => {
       cancelled = true
+      window.removeEventListener(NOTIFICATIONS_CHANGED, onChanged)
       void supabase.removeChannel(channel)
     }
   }, [user?.id, instanceId, isDemo])

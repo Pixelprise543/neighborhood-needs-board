@@ -110,3 +110,19 @@ export const DEMO_NOTIFICATIONS: Notification[] = [
     actor_profile_id: 'demo-p1', read_at: new Date(Date.now() - 1000 * 60 * 10).toISOString(), created_at: new Date(Date.now() - 1000 * 60 * 25).toISOString(),
   },
 ]
+
+const DEMO_READ_KEY = 'nnb_demo_read'
+export const NOTIFICATIONS_CHANGED = 'nnb-notifications-changed'
+
+/** Demo notifications with the ones the visitor has opened marked read (kept in localStorage). */
+export function demoNotifications(): Notification[] {
+  const read = new Set<string>(JSON.parse(localStorage.getItem(DEMO_READ_KEY) || '[]'))
+  return DEMO_NOTIFICATIONS.map((n) => (read.has(n.id) && !n.read_at ? { ...n, read_at: new Date().toISOString() } : n))
+}
+
+export function markDemoNotificationsRead(ids: string[]) {
+  const read = new Set<string>(JSON.parse(localStorage.getItem(DEMO_READ_KEY) || '[]'))
+  ids.forEach((id) => read.add(id))
+  localStorage.setItem(DEMO_READ_KEY, JSON.stringify([...read]))
+  window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED))
+}

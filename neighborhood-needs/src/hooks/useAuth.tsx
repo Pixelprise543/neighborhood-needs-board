@@ -14,6 +14,7 @@ export function enableDemoMode() {
 }
 export function disableDemoMode() {
   localStorage.removeItem(DEMO_KEY)
+  localStorage.removeItem('nnb_demo_read')
 }
 
 const DEMO_USER = { id: DEMO_PROFILE.id, email: DEMO_PROFILE.email } as User

@@ -7,7 +7,7 @@ import { useToast } from '../components/common/ToastProvider'
 import { timeAgo } from '../lib/format'
 import { EmptyState } from '../components/common/EmptyState'
 import type { Notification } from '../types/domain'
-import { DEMO_NOTIFICATIONS } from '../lib/demoData'
+import { NOTIFICATIONS_CHANGED, demoNotifications, markDemoNotificationsRead } from '../lib/demoData'
 
 export function NotificationsPage() {
   const { user, isDemo } = useAuth()
@@ -20,7 +20,7 @@ export function NotificationsPage() {
 
   useEffect(() => {
     if (!user) return
-    if (isDemo) { setItems(DEMO_NOTIFICATIONS); setLoading(false); return }
+    if (isDemo) { setItems(demoNotifications()); setLoading(false); return }
     let cancelled = false
 
     async function load() {
@@ -48,7 +48,8 @@ export function NotificationsPage() {
 
   async function open(n: Notification) {
     if (!n.read_at) {
-      if (!isDemo) await supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id)
+      if (isDemo) markDemoNotificationsRead([n.id])
+      else { await supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('id', n.id); window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED)) }
       setItems((prev) => prev.map((x) => x.id === n.id ? { ...x, read_at: new Date().toISOString() } : x))
     }
     if (n.claim_id) navigate(`/claim/${n.claim_id}`)
@@ -57,7 +58,8 @@ export function NotificationsPage() {
 
   async function markAllRead() {
     if (!user) return
-    if (!isDemo) await supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('user_id', user.id).is('read_at', null)
+    if (isDemo) markDemoNotificationsRead(items.map((n) => n.id))
+    else { await supabase.from('notifications').update({ read_at: new Date().toISOString() }).eq('user_id', user.id).is('read_at', null); window.dispatchEvent(new Event(NOTIFICATIONS_CHANGED)) }
     setItems((prev) => prev.map((n) => ({ ...n, read_at: n.read_at ?? new Date().toISOString() })))
   }
 
