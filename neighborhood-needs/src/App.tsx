@@ -18,6 +18,7 @@ export default function App() {
         <BrowserRouter>
           <Routes>
             <Route path="/login" element={<LoginPage />} />
+            <Route path="/welcome" element={<LoginPage />} />
             <Route element={<RequireAuth />}>
               <Route path="/profile-setup" element={<ProfileSetupPage />} />
               <Route element={<RequireProfile />}>

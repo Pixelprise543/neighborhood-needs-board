@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import { Navigate } from 'react-router-dom'
 import { LoginForm } from '../components/auth/LoginForm'
 import { useAuth, enableDemoMode } from '../hooks/useAuth'
 import { NeighborhoodPulse, type PulseStage } from '../components/ui/NeighborhoodPulse'
@@ -134,10 +133,9 @@ main > section, footer.closing { scroll-snap-align: start; }
 `
 
 export function LoginPage() {
-  const { user, profile, loading } = useAuth()
+  const { loading } = useAuth()
   if (loading) return <div className="flex min-h-screen items-center justify-center text-sm text-[var(--color-text-muted)]">Loading...</div>
-  if (user && profile) return <Navigate to="/" replace />
-  if (user && !profile) return <Navigate to="/profile-setup" replace />
+  // signed-in neighbors can come back here too: the page swaps its sign-in parts for a way back to the board
   return <Landing />
 }
 
@@ -170,13 +168,34 @@ function startDemo() {
   window.location.href = '/'
 }
 
+/** The page's main action: Try the demo for visitors, Open the board for anyone already signed in (or in the demo). */
 function DemoButton({ className = '' }: { className?: string }) {
+  const { user } = useAuth()
+  if (user) return <a href="/" className={`btn btn--primary ${className}`}>Open the board{ARROW}</a>
   return (
     <a href="/" onClick={(e) => { e.preventDefault(); startDemo() }} className={`btn btn--primary ${className}`}>Try the demo{ARROW}</a>
   )
 }
 
+/** Where the sign-in form sits for visitors: who you are signed in as, and the way out. */
+function SignedIn() {
+  const { user, isDemo, signOut } = useAuth()
+  if (!user) return null
+  return (
+    <div className="signin">
+      <p className="signin__sent" role="status">
+        {isDemo ? <>You are in demo mode with four sample needs.</> : <>You are signed in as <b>{user.email}</b>. You stay signed in on this device until you sign out.</>}
+      </p>
+      <div className="btn-row">
+        <a href="/" className="btn btn--primary">Open the board{ARROW}</a>
+        <button type="button" onClick={() => void signOut()} className="btn btn--secondary">{isDemo ? 'Leave demo' : 'Sign out'}</button>
+      </div>
+    </div>
+  )
+}
+
 function Landing() {
+  const { user, isDemo, signOut } = useAuth()
   const ready = useTasteKit(PAGE_CSS)
   const [stage, setStage] = useState<PulseStage>('post')
   const onStage = useCallback((s: PulseStage) => setStage(s), [])
@@ -199,7 +218,9 @@ function Landing() {
           </nav>
           <div className="nav__actions">
             <ThemeSwitch className="nb-theme" />
-            <a className="nav__link" href="#sign-in">Sign in</a>
+            {user
+              ? <button type="button" className="nav__link" onClick={() => void signOut()}>{isDemo ? 'Leave demo' : 'Sign out'}</button>
+              : <a className="nav__link" href="#sign-in">Sign in</a>}
             <DemoButton />
           </div>
           <button className="nav__toggle" type="button" aria-expanded="false" aria-label="Menu">
@@ -217,7 +238,7 @@ function Landing() {
                 <p className="hero__lead">Post a small need, like a ride or a borrowed drill, and neighbors within 2 km can offer to help. Your street address stays private until you accept.</p>
                 <div className="btn-row">
                   <DemoButton />
-                  <a className="btn btn--secondary" href="#sign-in">Sign in to post</a>
+                  {!user && <a className="btn btn--secondary" href="#sign-in">Sign in to post</a>}
                 </div>
               </div>
             }
@@ -352,9 +373,9 @@ function Landing() {
           <div className="wrap">
             <div className="grid">
               <div className="span-6">
-                <h2 id="signin-h">Sign in to post and offer help</h2>
-                <p className="t-lead">No password. We email you a one-time link, and you stay signed in on this device.</p>
-                <LoginForm variant="landing" />
+                <h2 id="signin-h">{user ? (isDemo ? 'Exploring the demo' : 'You are signed in') : 'Sign in to post and offer help'}</h2>
+                <p className="t-lead">{user ? 'Pick up where you left off on the board.' : 'No password. We email you a one-time link, and you stay signed in on this device.'}</p>
+                {user ? <SignedIn /> : <LoginForm variant="landing" />}
               </div>
               <div className="span-6 start-7">
                 <div className="nb-map nb-map--setup">
@@ -381,8 +402,8 @@ function Landing() {
         <div className="wrap">
           <div className="closing__cta close--type">
             <div className="section-head">
-              <h2 id="close-h">See the board with four sample requests</h2>
-              <p>No account needed. Nothing you do in the demo reaches a real neighbor.</p>
+              <h2 id="close-h">{user ? 'Back to your neighborhood board' : 'See the board with four sample requests'}</h2>
+              <p>{user ? 'Needs near you, sorted by when help is needed.' : 'No account needed. Nothing you do in the demo reaches a real neighbor.'}</p>
             </div>
             <DemoButton className="btn--xl btn--wide" />
           </div>

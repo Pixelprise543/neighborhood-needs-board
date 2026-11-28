@@ -36,7 +36,7 @@ export function AppShell() {
       <OfflineBanner />
       <header className="sticky top-0 z-40 border-b border-[var(--color-border)] bg-[var(--color-bg)]">
         <div className="page-wrap flex h-[72px] items-center gap-6">
-          <Link to="/" className="rounded-xl" aria-label="Neighborhood Needs, board">
+          <Link to="/welcome" className="rounded-xl" aria-label="Neighborhood Needs home page">
             <span className="sm:hidden"><Logo showName={false} /></span>
             <span className="hidden sm:inline"><Logo /></span>
           </Link>
