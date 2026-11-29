@@ -52,7 +52,7 @@ I have not given you the deadline, judging criteria, submission platform, team s
   - `graphify_impact` before a change, to see what it affects
   - `graphify_tests_for` to find the tests to run after a change
 
-  Every result names the commit its map was built from. If that's your current `HEAD` (`git rev-parse HEAD`), trust the answer. If not, push first, or read only the files changed since that commit. In Phase 2, write a short code map in `docs/CODEMAP.md` (modules, entry points, data flow), and refresh it at each gate.
+  Every result names the commit its map was built from. If that's your current `HEAD` (`git rev-parse HEAD`), trust the answer. If not, push first, or read only the files changed since that commit. Once the backend has its first code, write a short code map in `docs/CODEMAP.md` (modules, entry points, data flow), and refresh it at each gate.
 - **Detailed compaction.** When the context is compacted, the summary must be **detailed, not simplified**. It must keep:
   - current phase and gate status
   - every decision with its reason
