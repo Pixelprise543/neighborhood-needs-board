@@ -16,7 +16,8 @@ You are starting a new hackathon project. Follow this prompt exactly. It include
 3. Check that these tools exist **before you start**. If one is missing, stop and tell me. Do not imitate it or quietly use something else.
    - the `/advisor` skill
    - the `grill-me` skill
-   - the Playwright MCP browser tools (this is your **only** way to research the internet)
+   - the Playwright MCP browser tools (this is your **only** way to research the internet, and it's also used for UI testing)
+   - Python 3 with `pip` (for the Python Playwright UI test scripts)
 
 ## 1. The hackathon
 
@@ -94,7 +95,12 @@ I have not given you the deadline, judging criteria, submission platform, team s
 
   Last time, most of the commits were small UI re-dos (around 19 of 27) because this wasn't asked up front.
 - Build the demo path screens first, then polish.
-- Verify with Playwright before you tell me a screen is done. Take screenshots at 375, 768, and 1440px wide, in every theme, and click through the whole demo path. Look at the screenshots yourself, and fix any clipping, wrapping, or contrast problems first.
+- **UI testing uses Python scripts together with the Playwright MCP:**
+  - **Playwright MCP:** use it to explore a screen live, find stable selectors (prefer roles, labels, and `data-testid`), and reproduce a bug I report.
+  - **Python scripts:** turn each check into a repeatable Python Playwright script in `tests/ui/`, using `pytest` + `pytest-playwright`. Pin both in `requirements-dev.txt`. Each script starts from a known state (demo/seed data), walks a step of the demo path, asserts on what the user sees (text, visibility, URL, no console errors), and saves screenshots to `tests/ui/screenshots/`.
+  - Run with `pytest tests/ui`. Run the suite after every frontend change and add it to CI. Paste the real pass/fail output into `PROGRESS.md`. Don't claim a UI fix until the script that covers it passes.
+  - Keep the scripts lean: one browser launch per test session, shared fixtures in `conftest.py`, and no fixed sleeps. Use Playwright's auto-waiting and `expect(...)` instead.
+- Verify before you tell me a screen is done. The scripts take screenshots at 375, 768, and 1440px wide, in every theme, and click through the whole demo path. Look at the screenshots yourself, and fix any clipping, wrapping, or contrast problems first.
 
 ## 7. Lessons from Neighborhood Needs Board (do not repeat these)
 
@@ -106,7 +112,7 @@ I have not given you the deadline, judging criteria, submission platform, team s
 | 4 | The build drifted from the spec without the spec being updated (a light-only design became dark/sky-blue, the server-side AI proxy became browser-direct, Google sign-in was added and then removed). | Any deviation: ask me, log it in `DECISIONS.md`, and update the spec. |
 | 5 | Google sign-in was built and later ripped out. | Confirm auth needs (and whether judges need to log in at all) in Phase 2. |
 | 6 | There were no automated tests, only lint and build in CI. | Tests for the backend, run in CI along with lint and build. |
-| 7 | UI bugs were only found by me: native `<select>` options ignored the theme, the headline clipped under the top bar, and feed rows wrapped word by word. | Playwright screenshot check at 3 widths × every theme before saying done (section 6). |
+| 7 | UI bugs were only found by me: native `<select>` options ignored the theme, the headline clipped under the top bar, and feed rows wrapped word by word. | Python Playwright UI scripts (with the MCP for exploring), screenshots at 3 widths × every theme, passing before saying done (section 6). |
 | 8 | An auth race sent returning users back to profile setup. | Wait for auth **and** the profile to load before routing. Test a fresh user, a returning user, and an incomplete profile. |
 | 9 | The realtime subscription broke when two components shared one channel. | Use unique channel names per subscriber, and clean up on unmount. |
 | 10 | The large JS chunk warning was left unresolved. | Code-split large routes, or log a deliberate decision to leave it. |
