@@ -18,6 +18,7 @@ You are starting a new hackathon project. Follow this prompt exactly. It include
    - the `grill-me` skill
    - the Playwright MCP browser tools (this is your **only** way to research the internet, and it's also used for UI testing)
    - Python 3 with `pip` (for the Python Playwright UI test scripts)
+   - the CodeRabbit plugin/MCP tools (for code review). If they're not connected, tell me. Don't skip review, and don't substitute your own review and call it CodeRabbit.
 
 ## 1. The hackathon
 
@@ -46,6 +47,12 @@ I have not given you the deadline, judging criteria, submission platform, team s
   - the exact next step
 
   Before any compaction, and at the end of every phase, update `PROGRESS.md` with the same information, so nothing depends on the summary alone. When running `/compact` yourself, pass these instructions as its argument.
+
+- **Code review with CodeRabbit.** Use the CodeRabbit plugin/MCP to review the code:
+  - after each completed task or feature (one review per logical chunk, not per file save)
+  - before every approval gate (backend done, frontend done, submission)
+
+  For each finding: fix the real bugs, security problems, and secret leaks right away. If you think a finding is wrong, say why in one line and don't change the code. List nitpicks for me instead of fixing them all. Re-run the review after the fixes, until no critical or major findings remain. Log the results (counts fixed, rejected, deferred) in `PROGRESS.md`. Never paste secrets into a review request.
 
 ## 3. Phase 1: The idea (the grill-me skill)
 
@@ -79,7 +86,7 @@ I have not given you the deadline, judging criteria, submission platform, team s
 
 - Build the backend completely before you write any frontend code: data model, API, AI integration, seed/demo data, auth if needed. Prove it works with tests and with a CLI or HTTP script (curl or a small script), not a UI.
 - Use test-driven development. Every endpoint gets tests, and so do the **AI-failure fallback path**, input validation, and permission checks. Running the tests must pass before you call anything done. Paste the real output into `PROGRESS.md`.
-- When the backend is done, run the full test suite, then:
+- When the backend is done, run the full test suite and a CodeRabbit review of the whole backend, then fix and re-review until both are clean. Then:
   1. Write a backend summary in `PROGRESS.md`: endpoints, how to run it, test results, known gaps.
   2. **Notify me.** Use the PushNotification tool if it exists. Otherwise, start your message with `🔔 BACKEND DONE — FRONTEND NEEDS YOUR APPROVAL`.
   3. **Stop.** Do not create, scaffold, or install anything for the frontend until I approve.
@@ -94,7 +101,7 @@ I have not given you the deadline, judging criteria, submission platform, team s
   - motion: yes or no
 
   Last time, most of the commits were small UI re-dos (around 19 of 27) because this wasn't asked up front.
-- Build the demo path screens first, then polish.
+- Build the demo path screens first, then polish. Run a CodeRabbit review after each screen or feature.
 - **UI testing uses Python scripts together with the Playwright MCP:**
   - **Playwright MCP:** use it to explore a screen live, find stable selectors (prefer roles, labels, and `data-testid`), and reproduce a bug I report.
   - **Python scripts:** turn each check into a repeatable Python Playwright script in `tests/ui/`, using `pytest` + `pytest-playwright`. Pin both in `requirements-dev.txt`. Each script starts from a known state (demo/seed data), walks a step of the demo path, asserts on what the user sees (text, visibility, URL, no console errors), and saves screenshots to `tests/ui/screenshots/`.
@@ -147,6 +154,6 @@ I have not given you the deadline, judging criteria, submission platform, team s
 
 ## 9. Submission (after the frontend is approved and done)
 
-Draft the README, the demo script (60–90 s), and the "how we used AI" write-up, using only verified claims. Label any proof-of-concept parts clearly, as the hackathon requires. Ask me before you publish, push, or submit anything.
+Draft the README, the demo script (60–90 s), and the "how we used AI" write-up, using only verified claims. Label any proof-of-concept parts clearly, as the hackathon requires. Run a final CodeRabbit review of the whole repo, and a scan for leaked secrets, before submitting. Ask me before you publish, push, or submit anything.
 
 **Start now with step 0, then the grill-me skill. Ask me your first question.**
