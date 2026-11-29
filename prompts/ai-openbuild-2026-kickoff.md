@@ -19,6 +19,14 @@ You are starting a new hackathon project. Follow this prompt exactly. It include
    - the Playwright MCP browser tools (this is your **only** way to research the internet, and it's also used for UI testing)
    - Python 3 with `pip` (for the Python Playwright UI test scripts)
    - the CodeRabbit plugin/MCP tools (for code review). If they're not connected, tell me. Don't skip review, and don't substitute your own review and call it CodeRabbit.
+   - the GitHub MCP tools (to create the repo)
+   - the Graphify MCP tools (to map the code)
+4. **Create the GitHub repo with the GitHub MCP.**
+   - Ask me for the repo name (suggest `ai-openbuild-2026`), which GitHub account or org owns it, and its visibility (suggest **private** until submission).
+   - Create it with the GitHub MCP. Don't use the `gh` CLI or a browser.
+   - Add it as `origin`, make the first commit with `.gitignore` (including `.env*`), `.env.example`, `CLAUDE.md`, `PROGRESS.md`, and `DECISIONS.md`, and push to `main`.
+   - Work on feature branches after that. Push only to this repo. Never change its visibility, or delete or force-push anything, without asking me.
+5. **Connect Graphify.** Run Graphify's `setup_status`. You can't enable a repository yourself: give me the link it returns, wait for me to say it's done, and check again until it reports ready. Log this in `PROGRESS.md`.
 
 ## 1. The hackathon
 
@@ -37,6 +45,14 @@ I have not given you the deadline, judging criteria, submission platform, team s
   - Don't spawn subagents unless the task really needs them to run in parallel or it's research that would flood the context. Say why when you do.
   - With Playwright, prefer page snapshots or text extraction over screenshots during research. Close tabs you no longer need. Visit only pages that answer a specific question.
   - Batch edits to the same file into one change.
+- **Map the code with Graphify.** Once the repo is indexed, use the Graphify tools instead of reading whole files to understand structure:
+  - `graphify_find` for where something is defined
+  - `query_graph` for how something works
+  - `graphify_callers` for who calls a function
+  - `graphify_impact` before a change, to see what it affects
+  - `graphify_tests_for` to find the tests to run after a change
+
+  Every result names the commit its map was built from. If that's your current `HEAD` (`git rev-parse HEAD`), trust the answer. If not, push first, or read only the files changed since that commit. In Phase 2, write a short code map in `docs/CODEMAP.md` (modules, entry points, data flow), and refresh it at each gate.
 - **Detailed compaction.** When the context is compacted, the summary must be **detailed, not simplified**. It must keep:
   - current phase and gate status
   - every decision with its reason
